@@ -10,15 +10,6 @@ Arcade Vault: an online platform to play games and compete for the highest score
 
 Development follows Spec Driven Design via the `/spec` and `/spec-impl` skills from https://github.com/Klerith/fernando-skills (install: `npx skills@latest add Klerith/fernando-skills`). Write a spec before implementing features.
 
-## Commands
-
-- `npm run dev` — dev server (Turbopack) at http://localhost:3000
-- `npm run build` — production build
-- `npm run start` — serve production build
-- `npm run lint` — ESLint (flat config, `eslint-config-next` core-web-vitals + typescript)
-
-No test framework is configured yet.
-
 ## Stack notes
 
 - Next.js 16.5 (App Router), React 19.3, TypeScript strict, Tailwind CSS 4. Next APIs differ from older versions: check `node_modules/next/dist/docs/` before writing Next-specific code.
@@ -26,3 +17,7 @@ No test framework is configured yet.
 - Tailwind 4 is wired through a Turbopack loader rule (`@tailwindcss/turbopack`) for `*.css`, not PostCSS. Theme tokens live in `app/globals.css` via `@theme inline`.
 - Route props use the generated global types (e.g. `LayoutProps<"/">`, `PageProps<...>`), from `.next/types` — run `dev` or `build` to regenerate them.
 - Path alias `@/*` maps to the repo root.
+
+## Skills
+
+Usa siempre /frontend-design para diseñar la interfaz de usuario.
