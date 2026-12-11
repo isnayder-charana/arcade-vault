@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { buttonColorClass, GAMES, getGame } from "@/lib/games";
 import { seededScores } from "@/lib/scores";
 
@@ -14,7 +15,26 @@ export async function generateMetadata({ params }: PageProps<"/juegos/[id]">): P
   return { title: game ? `${game.title} · Arcade Vault` : "Arcade Vault" };
 }
 
-export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]">) {
+// `params` is URL data: it is read inside <Suspense> so the shared App Shell
+// stays reusable across links (instant navigations with partialPrefetching).
+export default function GameDetailPage({ params }: PageProps<"/juegos/[id]">) {
+  return (
+    <Suspense fallback={<GameDetailSkeleton />}>
+      <GameDetail params={params} />
+    </Suspense>
+  );
+}
+
+function GameDetailSkeleton() {
+  return (
+    <div className="av-detail" aria-busy="true">
+      <div className="detail-cover"></div>
+      <div className="detail-info"></div>
+    </div>
+  );
+}
+
+async function GameDetail({ params }: { params: PageProps<"/juegos/[id]">["params"] }) {
   const { id } = await params;
   const game = getGame(id);
   if (!game) notFound();
