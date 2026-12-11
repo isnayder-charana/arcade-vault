@@ -109,3 +109,8 @@ export const CATS = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"] as const;
 export function getGame(id: string): Game | undefined {
   return GAMES.find((game) => game.id === id);
 }
+
+// The theme only defines .btn.magenta and .btn.yellow; cyan and green use the default .btn.
+export function buttonColorClass(color: GameColor): string {
+  return color === "magenta" || color === "yellow" ? color : "";
+}

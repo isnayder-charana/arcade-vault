@@ -2,14 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
-import type { Game } from "@/lib/games";
-
-const BUTTON_COLOR: Record<Game["color"], string> = {
-  cyan: "",
-  green: "",
-  magenta: "magenta",
-  yellow: "yellow",
-};
+import { buttonColorClass, type Game } from "@/lib/games";
 
 export function GameCard({ game }: { game: Game }) {
   const router = useRouter();
@@ -53,7 +46,7 @@ export function GameCard({ game }: { game: Game }) {
           </div>
           <button
             type="button"
-            className={("btn " + BUTTON_COLOR[game.color]).trim()}
+            className={("btn " + buttonColorClass(game.color)).trim()}
             onClick={(e) => {
               e.stopPropagation();
               router.push(href);
