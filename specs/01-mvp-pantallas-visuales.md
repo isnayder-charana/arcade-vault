@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual de Arcade Vault
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** —
 > **Fecha:** 2026-12-10
 > **Objetivo:** Portar a Next.js App Router todas las pantallas del prototipo de `references/templates/` (Biblioteca, Detalle, Reproductor, Acceso y Salón de la Fama) como interfaz navegable con datos mock y sesión en memoria, sin implementar ningún juego.
@@ -150,33 +150,33 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 
 - [x] `pnpm lint` termina sin errores.
 - [x] `pnpm build` termina sin errores.
-- [ ] La consola del navegador no muestra errores ni warnings de hidratación en ninguna ruta.
-- [ ] `/` muestra el hero "ARCADE VAULT" y 8 tarjetas de juego.
-- [ ] Escribir "rocas" en el buscador deja exactamente 1 tarjeta (ROCAS).
-- [ ] Pulsar el chip "SHOOTER" deja exactamente 2 tarjetas (INVASORES, ROCAS).
-- [ ] Una búsqueda sin coincidencias muestra "NO HAY RESULTADOS".
-- [ ] Mover el ratón sobre una tarjeta la inclina; al salir vuelve a su posición.
-- [ ] Clic en una tarjeta navega a `/juegos/<id>` del juego correcto.
-- [ ] `/juegos/<id>` muestra portada, título, tags, descripción larga, 3 stats, botones JUGAR y VOLVER, y un top 5.
-- [ ] `/juegos/no-existe` y `/juegos/no-existe/jugar` responden con la página 404.
-- [ ] JUGAR en el detalle navega a `/juegos/<id>/jugar`.
-- [ ] En el reproductor la puntuación aumenta sola; PAUSA la detiene y muestra "EN PAUSA"; REANUDAR la reanuda.
-- [ ] FIN abre el modal "FIN DEL JUEGO" con la puntuación final.
-- [ ] GUARDAR PUNTUACIÓN reemplaza el formulario por "▸ PUNTUACIÓN GUARDADA\_".
-- [ ] JUGAR DE NUEVO reinicia puntuación a 0, vidas a 3 y nivel a 01.
-- [ ] Iniciar sesión como "kai" en `/login` redirige a `/` y la navbar muestra "KAI ▾".
-- [ ] La pestaña "CREAR CUENTA" muestra el campo de correo; "INICIAR SESIÓN" lo oculta.
-- [ ] "JUGAR COMO INVITADO" redirige a `/` y la navbar muestra "Iniciar Sesión".
-- [ ] Clic en "KAI ▾" cierra la sesión y la navbar vuelve a mostrar "Iniciar Sesión".
-- [ ] Con sesión iniciada, el nombre del reproductor arranca con el nombre del usuario.
-- [ ] La sesión se mantiene al navegar entre pantallas y se pierde al recargar la página.
-- [ ] `/salon-de-la-fama` muestra una pestaña por cada uno de los 8 juegos, podio de 3 y tabla de 12 filas.
-- [ ] Cambiar de pestaña en el Salón cambia los nombres del podio y la tabla.
-- [ ] Sin sesión, el Salón no muestra la fila "TU MEJOR MARCA"; con sesión, sí.
-- [ ] Tras guardar una puntuación con sesión, el Salón muestra esa puntuación en "TU MEJOR MARCA" del juego correspondiente.
-- [ ] El enlace activo de la navbar es "Biblioteca" en `/`, `/juegos/<id>` y `/juegos/<id>/jugar`, y "Salón de la Fama" en `/salon-de-la-fama`.
-- [ ] Bajo 900px de ancho, los enlaces de la navbar se ocultan, aparece la hamburguesa y el panel lateral abre y cierra (también al pulsar el backdrop).
-- [ ] Ninguna pantalla contiene lógica de juego real.
+- [x] La consola del navegador no muestra errores ni warnings de hidratación en ninguna ruta.
+- [x] `/` muestra el hero "ARCADE VAULT" y 8 tarjetas de juego.
+- [x] Escribir "rocas" en el buscador deja exactamente 1 tarjeta (ROCAS).
+- [x] Pulsar el chip "SHOOTER" deja exactamente 2 tarjetas (INVASORES, ROCAS).
+- [x] Una búsqueda sin coincidencias muestra "NO HAY RESULTADOS".
+- [x] Mover el ratón sobre una tarjeta la inclina; al salir vuelve a su posición.
+- [x] Clic en una tarjeta navega a `/juegos/<id>` del juego correcto.
+- [x] `/juegos/<id>` muestra portada, título, tags, descripción larga, 3 stats, botones JUGAR y VOLVER, y un top 5.
+- [x] `/juegos/no-existe` y `/juegos/no-existe/jugar` responden con la página 404.
+- [x] JUGAR en el detalle navega a `/juegos/<id>/jugar`.
+- [x] En el reproductor la puntuación aumenta sola; PAUSA la detiene y muestra "EN PAUSA"; REANUDAR la reanuda.
+- [x] FIN abre el modal "FIN DEL JUEGO" con la puntuación final.
+- [x] GUARDAR PUNTUACIÓN reemplaza el formulario por "▸ PUNTUACIÓN GUARDADA\_".
+- [x] JUGAR DE NUEVO reinicia puntuación a 0, vidas a 3 y nivel a 01.
+- [x] Iniciar sesión como "kai" en `/login` redirige a `/` y la navbar muestra "KAI ▾".
+- [x] La pestaña "CREAR CUENTA" muestra el campo de correo; "INICIAR SESIÓN" lo oculta.
+- [x] "JUGAR COMO INVITADO" redirige a `/` y la navbar muestra "Iniciar Sesión".
+- [x] Clic en "KAI ▾" cierra la sesión y la navbar vuelve a mostrar "Iniciar Sesión".
+- [x] Con sesión iniciada, el nombre del reproductor arranca con el nombre del usuario.
+- [x] La sesión se mantiene al navegar entre pantallas y se pierde al recargar la página.
+- [x] `/salon-de-la-fama` muestra una pestaña por cada uno de los 8 juegos, podio de 3 y tabla de 12 filas.
+- [x] Cambiar de pestaña en el Salón cambia los nombres del podio y la tabla.
+- [x] Sin sesión, el Salón no muestra la fila "TU MEJOR MARCA"; con sesión, sí.
+- [x] Tras guardar una puntuación con sesión, el Salón muestra esa puntuación en "TU MEJOR MARCA" del juego correspondiente.
+- [x] El enlace activo de la navbar es "Biblioteca" en `/`, `/juegos/<id>` y `/juegos/<id>/jugar`, y "Salón de la Fama" en `/salon-de-la-fama`.
+- [x] Bajo 900px de ancho, los enlaces de la navbar se ocultan, aparece la hamburguesa y el panel lateral abre y cierra (también al pulsar el backdrop).
+- [x] Ninguna pantalla contiene lógica de juego real.
 
 ---
 
