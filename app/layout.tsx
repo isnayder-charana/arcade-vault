@@ -10,6 +10,9 @@ const pressStart = Press_Start_2P({
   weight: "400",
   subsets: ["latin"],
   display: "swap",
+  // Glyphs missing from Press Start 2P (e.g. "≡") must fall back to system-ui
+  // like the reference template, not to the auto-generated Arial fallback.
+  adjustFontFallback: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({

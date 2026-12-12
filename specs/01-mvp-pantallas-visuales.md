@@ -148,8 +148,8 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores.
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores.
 - [ ] La consola del navegador no muestra errores ni warnings de hidratación en ninguna ruta.
 - [ ] `/` muestra el hero "ARCADE VAULT" y 8 tarjetas de juego.
 - [ ] Escribir "rocas" en el buscador deja exactamente 1 tarjeta (ROCAS).
