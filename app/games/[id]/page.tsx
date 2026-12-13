@@ -77,7 +77,7 @@ async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params
           >
             JUGAR
           </Link>
-          <Link href="/" className="btn lg ghost">
+          <Link href="/games" className="btn lg ghost">
             VOLVER
           </Link>
         </div>

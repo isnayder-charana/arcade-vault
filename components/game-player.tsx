@@ -148,7 +148,7 @@ export function GamePlayer({ game }: { game: Game }) {
               <button type="button" className="btn" onClick={() => dispatch({ type: "restart" })}>
                 JUGAR DE NUEVO
               </button>
-              <Link href="/" className="btn magenta">
+              <Link href="/games" className="btn magenta">
                 VOLVER AL VAULT
               </Link>
             </div>
