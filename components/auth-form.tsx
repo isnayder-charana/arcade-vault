@@ -4,12 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useSession } from "@/components/session-provider";
 
-type Tab = "in" | "up";
+export type AuthTab = "in" | "up";
 
-export function AuthForm() {
+export function AuthForm({ initialTab }: { initialTab: AuthTab }) {
   const router = useRouter();
   const { login } = useSession();
-  const [tab, setTab] = useState<Tab>("in");
+  const [tab, setTab] = useState<AuthTab>(initialTab);
   const [user, setUser] = useState("");
   const [pass, setPass] = useState("");
   const [email, setEmail] = useState("");
