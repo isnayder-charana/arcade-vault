@@ -8,7 +8,7 @@ export function generateStaticParams() {
   return GAMES.map((game) => ({ id: game.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/juegos/[id]/jugar">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/games/[id]/play">): Promise<Metadata> {
   const { id } = await params;
   const game = getGame(id);
   return { title: game ? `Jugando ${game.title} · Arcade Vault` : "Arcade Vault" };
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/juegos/[id]/jugar
 
 // `params` is URL data: it is read inside <Suspense> so the shared App Shell
 // stays reusable across links (instant navigations with partialPrefetching).
-export default function PlayPage({ params }: PageProps<"/juegos/[id]/jugar">) {
+export default function PlayPage({ params }: PageProps<"/games/[id]/play">) {
   return (
     <Suspense fallback={<PlayerSkeleton />}>
       <Player params={params} />
@@ -35,7 +35,7 @@ function PlayerSkeleton() {
   );
 }
 
-async function Player({ params }: { params: PageProps<"/juegos/[id]/jugar">["params"] }) {
+async function Player({ params }: { params: PageProps<"/games/[id]/play">["params"] }) {
   const { id } = await params;
   const game = getGame(id);
   if (!game) notFound();

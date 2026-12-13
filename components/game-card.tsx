@@ -7,7 +7,7 @@ import { buttonColorClass, type Game } from "@/lib/games";
 export function GameCard({ game }: { game: Game }) {
   const router = useRouter();
   const tiltRef = useRef<HTMLDivElement>(null);
-  const href = `/juegos/${game.id}`;
+  const href = `/games/${game.id}`;
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = tiltRef.current;
