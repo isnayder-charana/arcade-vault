@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useSession } from "@/components/session-provider";
 
-type Section = "biblioteca" | "salon" | "auth" | null;
+type Section = "inicio" | "biblioteca" | "salon" | "auth" | null;
 
 function sectionFor(pathname: string): Section {
-  if (pathname === "/" || pathname.startsWith("/juegos/")) return "biblioteca";
+  if (pathname === "/") return "inicio";
+  if (pathname === "/games" || pathname.startsWith("/games/")) return "biblioteca";
   if (pathname === "/salon-de-la-fama") return "salon";
   if (pathname === "/login") return "auth";
   return null;
@@ -32,7 +33,10 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={active("biblioteca")}>
+          <Link href="/" className={active("inicio")}>
+            Inicio
+          </Link>
+          <Link href="/games" className={active("biblioteca")}>
             Biblioteca
           </Link>
           <Link href="/salon-de-la-fama" className={active("salon")}>
@@ -67,7 +71,10 @@ export function Nav() {
       <div className={"av-mobile-backdrop" + (open ? " open" : "")} onClick={close}></div>
       <aside className={"av-mobile-panel" + (open ? " open" : "")}>
         <div className="pixel neon-cyan mb-4 text-[11px]">MENÚ</div>
-        <Link href="/" className={active("biblioteca")} onClick={close}>
+        <Link href="/" className={active("inicio")} onClick={close}>
+          Inicio
+        </Link>
+        <Link href="/games" className={active("biblioteca")} onClick={close}>
           Biblioteca
         </Link>
         <Link href="/salon-de-la-fama" className={active("salon")} onClick={close}>
