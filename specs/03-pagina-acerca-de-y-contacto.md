@@ -1,6 +1,6 @@
 # SPEC 03 — Página Acerca de y formulario de contacto
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-14
 > **Objetivo:** Portar la página Acerca de de `references/templates/home-about/about.jsx` a `/about` y hacer que su formulario de contacto envíe un correo real al equipo mediante Resend.
@@ -140,27 +140,27 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores.
-- [ ] La consola del navegador no muestra errores ni warnings de hidratación en `/about`.
-- [ ] `/about` muestra "ACERCA DE ARCADE VAULT", el párrafo de misión y 3 highlights con icono.
-- [ ] `/about` muestra el divisor con 24 píxeles.
-- [ ] La sección contacto muestra "CONTÁCTANOS", 3 tips y el formulario con 3 campos.
-- [ ] El divisor y la sección contacto aparecen al hacer scroll.
-- [ ] Enviar con algún campo vacío hace `shake` y no llama a la Server Action.
-- [ ] Mientras se envía, el botón muestra "▶ ENVIANDO…" y está deshabilitado.
-- [ ] Un envío válido muestra la terminal con "MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS, <NOMBRE>.".
-- [ ] El correo llega a `CONTACT_TO_EMAIL` con asunto `[Arcade Vault] Mensaje de <nombre>`, nombre, correo y mensaje.
-- [ ] Responder al correo recibido dirige la respuesta al correo del usuario.
-- [ ] Un mensaje con `<script>` llega escapado como texto en el correo.
-- [ ] "ENVIAR OTRO MENSAJE" muestra el formulario vacío.
-- [ ] Con `RESEND_API_KEY` vacía, el envío muestra la terminal de error y la consola del servidor registra el motivo.
-- [ ] "REINTENTAR" muestra el formulario con los datos escritos antes.
-- [ ] Un correo con formato inválido enviado al servidor (saltando `type="email"`) vuelve al formulario con `shake` y "CORREO NO VÁLIDO".
-- [ ] Un POST con `website` relleno muestra éxito y no envía correo.
-- [ ] La navbar y el panel móvil muestran "Inicio", "Biblioteca", "Salón de la Fama" y "Acerca de".
-- [ ] "Acerca de" está activo solo en `/about`.
-- [ ] `.env.example` está versionado y ninguna clave real aparece en el repositorio.
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores.
+- [x] La consola del navegador no muestra errores ni warnings de hidratación en `/about`.
+- [x] `/about` muestra "ACERCA DE ARCADE VAULT", el párrafo de misión y 3 highlights con icono.
+- [x] `/about` muestra el divisor con 24 píxeles.
+- [x] La sección contacto muestra "CONTÁCTANOS", 3 tips y el formulario con 3 campos.
+- [x] El divisor y la sección contacto aparecen al hacer scroll.
+- [x] Enviar con algún campo vacío hace `shake` y no llama a la Server Action.
+- [x] Mientras se envía, el botón muestra "▶ ENVIANDO…" y está deshabilitado.
+- [x] Un envío válido muestra la terminal con "MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS, <NOMBRE>.".
+- [x] El correo llega a `CONTACT_TO_EMAIL` con asunto `[Arcade Vault] Mensaje de <nombre>`, nombre, correo y mensaje.
+- [x] Responder al correo recibido dirige la respuesta al correo del usuario.
+- [x] Un mensaje con `<script>` llega escapado como texto en el correo.
+- [x] "ENVIAR OTRO MENSAJE" muestra el formulario vacío.
+- [x] Con `RESEND_API_KEY` vacía, el envío muestra la terminal de error y la consola del servidor registra el motivo.
+- [x] "REINTENTAR" muestra el formulario con los datos escritos antes.
+- [x] Un correo con formato inválido enviado al servidor (saltando `type="email"`) vuelve al formulario con `shake` y "CORREO NO VÁLIDO".
+- [x] Un POST con `website` relleno muestra éxito y no envía correo.
+- [x] La navbar y el panel móvil muestran "Inicio", "Biblioteca", "Salón de la Fama" y "Acerca de".
+- [x] "Acerca de" está activo solo en `/about`.
+- [x] `.env.example` está versionado y ninguna clave real aparece en el repositorio.
 
 ---
 
