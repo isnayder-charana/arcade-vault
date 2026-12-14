@@ -9,7 +9,7 @@ export function generateStaticParams() {
   return GAMES.map((game) => ({ id: game.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/juegos/[id]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/games/[id]">): Promise<Metadata> {
   const { id } = await params;
   const game = getGame(id);
   return { title: game ? `${game.title} · Arcade Vault` : "Arcade Vault" };
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/juegos/[id]">): P
 
 // `params` is URL data: it is read inside <Suspense> so the shared App Shell
 // stays reusable across links (instant navigations with partialPrefetching).
-export default function GameDetailPage({ params }: PageProps<"/juegos/[id]">) {
+export default function GameDetailPage({ params }: PageProps<"/games/[id]">) {
   return (
     <Suspense fallback={<GameDetailSkeleton />}>
       <GameDetail params={params} />
@@ -34,7 +34,7 @@ function GameDetailSkeleton() {
   );
 }
 
-async function GameDetail({ params }: { params: PageProps<"/juegos/[id]">["params"] }) {
+async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params"] }) {
   const { id } = await params;
   const game = getGame(id);
   if (!game) notFound();
@@ -72,12 +72,12 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[id]">["param
 
         <div className="detail-actions">
           <Link
-            href={`/juegos/${game.id}/jugar`}
+            href={`/games/${game.id}/play`}
             className={("btn lg " + buttonColorClass(game.color)).trim()}
           >
             JUGAR
           </Link>
-          <Link href="/" className="btn lg ghost">
+          <Link href="/games" className="btn lg ghost">
             VOLVER
           </Link>
         </div>
