@@ -1,6 +1,6 @@
 # SPEC 02 — Página de inicio
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-12
 > **Objetivo:** Portar la landing de `references/templates/home-about/home.jsx` a `/` y mover la Biblioteca y las pantallas de juego bajo `/games`.
@@ -149,36 +149,36 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores.
-- [ ] La consola del navegador no muestra errores ni warnings de hidratación en `/`, `/games`, `/games/<id>`, `/games/<id>/play` y `/login`.
-- [ ] `/` muestra el hero con "EL ARCADE / CLÁSICO ESTÁ / DE VUELTA" y 8 siluetas decorativas.
-- [ ] `/` muestra 4 tarjetas en "¿POR QUÉ ARCADE VAULT?".
-- [ ] La tarjeta "JUEGOS CLÁSICOS" no menciona Arkanoid, Tetris ni Snake.
-- [ ] La primera stat muestra "8" y "JUEGOS".
-- [ ] "JUEGOS DISPONIBLES AHORA" muestra exactamente 6 mini tarjetas.
-- [ ] Clic en una mini tarjeta navega a `/games/<id>` del juego correcto.
-- [ ] "ÚLTIMAS PUNTUACIONES" muestra 7 filas con el título del juego en cada una.
-- [ ] "TOP JUGADORES · HOY" muestra 5 filas con barras de ancho decreciente.
-- [ ] "VER SALÓN →" navega a `/salon-de-la-fama`.
-- [ ] "PRECIOS" muestra la tarjeta $0, 6 ventajas y 3 preguntas FAQ.
-- [ ] "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS" e "INSERTAR MONEDA" navegan a `/games`.
-- [ ] "CREAR CUENTA" y "EMPEZAR GRATIS" navegan a `/login?modo=registro` y la pestaña "CREAR CUENTA" está activa.
-- [ ] `/login` sin parámetros abre la pestaña "INICIAR SESIÓN".
-- [ ] Las secciones con `.reveal` empiezan ocultas y aparecen al entrar en pantalla.
-- [ ] Con `prefers-reduced-motion: reduce` emulado, todas las secciones son visibles sin hacer scroll.
-- [ ] `/games` muestra la Biblioteca con 8 tarjetas, buscador y chips.
-- [ ] `/games/<id>` muestra el detalle; JUGAR navega a `/games/<id>/play`.
-- [ ] `/games/no-existe` y `/games/no-existe/play` responden con la página 404.
-- [ ] `/juegos/caida` redirige a `/games/caida`.
-- [ ] `/juegos/caida/jugar` redirige a `/games/caida/play`.
-- [ ] VOLVER (detalle), VOLVER AL VAULT (reproductor) y VOLVER A LA BIBLIOTECA (Salón) navegan a `/games`.
-- [ ] SALIR en el reproductor navega a `/games/<id>`.
-- [ ] Iniciar sesión o "JUGAR COMO INVITADO" navega a `/games`.
-- [ ] La navbar y el panel móvil muestran "Inicio", "Biblioteca" y "Salón de la Fama", y no muestran "Acerca de".
-- [ ] El enlace activo es "Inicio" en `/`; "Biblioteca" en `/games`, `/games/<id>` y `/games/<id>/play`; "Salón de la Fama" en `/salon-de-la-fama`.
-- [ ] Clic en el logo navega a `/`.
-- [ ] No existe ninguna ruta ni componente de la página Acerca de.
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores.
+- [x] La consola del navegador no muestra errores ni warnings de hidratación en `/`, `/games`, `/games/<id>`, `/games/<id>/play` y `/login`.
+- [x] `/` muestra el hero con "EL ARCADE / CLÁSICO ESTÁ / DE VUELTA" y 8 siluetas decorativas.
+- [x] `/` muestra 4 tarjetas en "¿POR QUÉ ARCADE VAULT?".
+- [x] La tarjeta "JUEGOS CLÁSICOS" no menciona Arkanoid, Tetris ni Snake.
+- [x] La primera stat muestra "8" y "JUEGOS".
+- [x] "JUEGOS DISPONIBLES AHORA" muestra exactamente 6 mini tarjetas.
+- [x] Clic en una mini tarjeta navega a `/games/<id>` del juego correcto.
+- [x] "ÚLTIMAS PUNTUACIONES" muestra 7 filas con el título del juego en cada una.
+- [x] "TOP JUGADORES · HOY" muestra 5 filas con barras de ancho decreciente.
+- [x] "VER SALÓN →" navega a `/salon-de-la-fama`.
+- [x] "PRECIOS" muestra la tarjeta $0, 6 ventajas y 3 preguntas FAQ.
+- [x] "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS" e "INSERTAR MONEDA" navegan a `/games`.
+- [x] "CREAR CUENTA" y "EMPEZAR GRATIS" navegan a `/login?modo=registro` y la pestaña "CREAR CUENTA" está activa.
+- [x] `/login` sin parámetros abre la pestaña "INICIAR SESIÓN".
+- [x] Las secciones con `.reveal` empiezan ocultas y aparecen al entrar en pantalla.
+- [x] Con `prefers-reduced-motion: reduce` emulado, todas las secciones son visibles sin hacer scroll.
+- [x] `/games` muestra la Biblioteca con 8 tarjetas, buscador y chips.
+- [x] `/games/<id>` muestra el detalle; JUGAR navega a `/games/<id>/play`.
+- [x] `/games/no-existe` y `/games/no-existe/play` responden con la página 404.
+- [x] `/juegos/caida` redirige a `/games/caida`.
+- [x] `/juegos/caida/jugar` redirige a `/games/caida/play`.
+- [x] VOLVER (detalle), VOLVER AL VAULT (reproductor) y VOLVER A LA BIBLIOTECA (Salón) navegan a `/games`.
+- [x] SALIR en el reproductor navega a `/games/<id>`.
+- [x] Iniciar sesión o "JUGAR COMO INVITADO" navega a `/games`.
+- [x] La navbar y el panel móvil muestran "Inicio", "Biblioteca" y "Salón de la Fama", y no muestran "Acerca de".
+- [x] El enlace activo es "Inicio" en `/`; "Biblioteca" en `/games`, `/games/<id>` y `/games/<id>/play`; "Salón de la Fama" en `/salon-de-la-fama`.
+- [x] Clic en el logo navega a `/`.
+- [x] No existe ninguna ruta ni componente de la página Acerca de.
 
 ---
 
