@@ -95,10 +95,7 @@ export function ContactForm() {
           </div>
 
           {/* Honeypot: hidden from people, filled only by bots. */}
-          <div
-            className="sr-only"
-            aria-hidden="true"
-          >
+          <div className="sr-only" aria-hidden="true">
             <label htmlFor="contact-website">WEBSITE</label>
             <input
               id="contact-website"
