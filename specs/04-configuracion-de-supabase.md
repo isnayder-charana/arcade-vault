@@ -21,7 +21,7 @@ El proyecto remoto ya existe y está enlazado al MCP de Supabase en `.mcp.json` 
 
 - Dependencias `@supabase/supabase-js`, `@supabase/ssr` y `server-only`.
 - Supabase CLI como devDependency (`supabase`).
-- `supabase init`: carpeta `supabase/` con `config.toml` versionado.
+- `supabase init`: carpeta `supabase/` con `config.jsonc` versionado (formato de la CLI 3.x).
 - Enlace de la CLI al proyecto remoto `nfkdzirvilikootxnuri`.
 - Migración baseline `supabase/migrations/<timestamp>_init.sql` sin tablas, aplicada al remoto con `db push`.
 - Tipos generados en `lib/supabase/database.types.ts`.
@@ -118,7 +118,7 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 
 1. **Dependencias.** `pnpm add @supabase/supabase-js @supabase/ssr server-only` y `pnpm add -D supabase`. Verificación: `pnpm exec supabase --version` imprime la versión.
 2. **Variables de entorno.** Revisar el contenido actual de `.env.example` (tiene cambios sin commitear) y añadir las 3 variables de Supabase sin valores. El usuario rellena `.env.local` con las claves del dashboard (Project Settings → API Keys). Verificación: `git diff .env.example` muestra las 3 variables sin valores.
-3. **Inicializar CLI.** `pnpm exec supabase init` en la raíz. Confirmar que `supabase/.gitignore` ignora `.temp` y `.branches`. Verificación: existe `supabase/config.toml`.
+3. **Inicializar CLI.** `pnpm exec supabase init` en la raíz. Confirmar que `supabase/.gitignore` ignora `.temp` y `.branches`. Verificación: existe `supabase/config.jsonc`.
 4. **Enlazar proyecto.** El usuario ejecuta `pnpm exec supabase login` (interactivo) y después `pnpm exec supabase link --project-ref nfkdzirvilikootxnuri` (pide la contraseña de la base de datos). Verificación: `pnpm exec supabase migration list` responde sin error.
 5. **Scripts.** Añadir `db:new`, `db:push`, `db:types` y `supabase:check` a `package.json`. Añadir `lib/supabase/database.types.ts` a `.prettierignore`. Verificación: `pnpm run` lista los 4 scripts.
 6. **Migración baseline.** `pnpm db:new init`, escribir el comentario del modelo de datos y `pnpm db:push`. Verificación: `list_migrations` del MCP o `supabase migration list` muestra `init` en local y remoto.
@@ -134,7 +134,7 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 - [ ] `pnpm lint` termina sin errores.
 - [ ] `pnpm build` termina sin errores.
 - [ ] `pnpm exec supabase --version` funciona sin instalación global.
-- [ ] Existen `supabase/config.toml` y `supabase/migrations/<timestamp>_init.sql` versionados.
+- [ ] Existen `supabase/config.jsonc` y `supabase/migrations/<timestamp>_init.sql` versionados.
 - [ ] El proyecto remoto registra la migración `init` en su historial.
 - [ ] El proyecto remoto sigue con 0 tablas en `public`.
 - [ ] `lib/supabase/database.types.ts` existe y exporta `Database`.
@@ -165,6 +165,7 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 - **No:** tabla `public.app_meta` para comprobar la conexión. Tabla que no aporta al producto.
 - **Sí:** Supabase CLI como devDependency. Versión fijada en el repo y lista para Edge Functions.
 - **No:** instalación global. Versión distinta en cada máquina.
+- **Sí:** `supabase/config.jsonc`, el formato que genera la CLI 3.x. **No:** bajar a la CLI 2.x para obtener `config.toml`.
 - **Sí:** tipos generados en `lib/supabase/database.types.ts` con `pnpm db:types`.
 - **Sí:** publishable key y secret key con nombres nuevos (`sb_publishable_`, `sb_secret_`). Claves revocables por separado.
 - **No:** anon key legacy. Formato JWT antiguo.
