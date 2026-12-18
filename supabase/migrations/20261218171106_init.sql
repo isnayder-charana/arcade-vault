@@ -1,0 +1,3 @@
+-- supabase/migrations/20261218171106_init.sql
+-- Baseline de Arcade Vault. Sin cambios de esquema.
+-- Inicia el historial de migraciones versionado en el repositorio.
