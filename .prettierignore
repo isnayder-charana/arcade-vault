@@ -8,3 +8,4 @@ package-lock.json
 .playwright-mcp/
 .playwright-screenshots/
 next-env.d.ts
+lib/supabase/database.types.ts

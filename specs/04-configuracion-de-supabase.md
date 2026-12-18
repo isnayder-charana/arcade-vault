@@ -88,8 +88,8 @@ export function createAdminClient(): SupabaseClient<Database>;
 // package.json → scripts
 {
   "db:new": "supabase migration new",
-  "db:push": "supabase db push",
-  "db:types": "supabase gen types typescript --linked --schema public > lib/supabase/database.types.ts",
+  "db:push": "supabase db push --remote",
+  "db:types": "supabase gen types typescript --remote --schema public > lib/supabase/database.types.ts",
   "supabase:check": "node --env-file=.env.local scripts/supabase-check.ts"
 }
 ```
@@ -119,9 +119,9 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 1. **Dependencias.** `pnpm add @supabase/supabase-js @supabase/ssr server-only` y `pnpm add -D supabase`. Verificación: `pnpm exec supabase --version` imprime la versión.
 2. **Variables de entorno.** Revisar el contenido actual de `.env.example` (tiene cambios sin commitear) y añadir las 3 variables de Supabase sin valores. El usuario rellena `.env.local` con las claves del dashboard (Project Settings → API Keys). Verificación: `git diff .env.example` muestra las 3 variables sin valores.
 3. **Inicializar CLI.** `pnpm exec supabase init` en la raíz. Confirmar que `supabase/.gitignore` ignora `.temp` y `.branches`. Verificación: existe `supabase/config.jsonc`.
-4. **Enlazar proyecto.** El usuario ejecuta `pnpm exec supabase login` (interactivo) y después `pnpm exec supabase link --project-ref nfkdzirvilikootxnuri` (pide la contraseña de la base de datos). Verificación: `pnpm exec supabase migration list` responde sin error.
+4. **Enlazar proyecto.** El usuario ejecuta `pnpm exec supabase login` (interactivo) y después `pnpm exec supabase link --project-ref nfkdzirvilikootxnuri` (pide la contraseña de la base de datos). Verificación: `pnpm exec supabase migration list --remote` responde sin error.
 5. **Scripts.** Añadir `db:new`, `db:push`, `db:types` y `supabase:check` a `package.json`. Añadir `lib/supabase/database.types.ts` a `.prettierignore`. Verificación: `pnpm run` lista los 4 scripts.
-6. **Migración baseline.** `pnpm db:new init`, escribir el comentario del modelo de datos y `pnpm db:push`. Verificación: `list_migrations` del MCP o `supabase migration list` muestra `init` en local y remoto.
+6. **Migración baseline.** `pnpm db:new init`, escribir el comentario del modelo de datos y `pnpm db:push`. Verificación: `list_migrations` del MCP o `supabase migration list --remote` muestra `init` en local y remoto.
 7. **Tipos.** `pnpm db:types`. Verificación: `lib/supabase/database.types.ts` exporta el tipo `Database`.
 8. **Variables y clientes.** Crear `lib/supabase/env.ts`, `client.ts`, `server.ts` y `admin.ts` según el modelo de datos. Ningún archivo existente los importa todavía. Verificación: `pnpm lint` y `pnpm build` pasan.
 9. **Script de comprobación.** Crear `scripts/supabase-check.ts` con las dos comprobaciones y la salida definida en las convenciones. Verificación: `pnpm supabase:check` imprime las dos líneas `✔` y sale con código `0`.
@@ -166,6 +166,7 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 - **Sí:** Supabase CLI como devDependency. Versión fijada en el repo y lista para Edge Functions.
 - **No:** instalación global. Versión distinta en cada máquina.
 - **Sí:** `supabase/config.jsonc`, el formato que genera la CLI 3.x. **No:** bajar a la CLI 2.x para obtener `config.toml`.
+- **Sí:** `--remote` explícito en `db push`, `gen types` y `migration list`. La CLI 3.x apunta al stack local por defecto, y `--linked` está deprecado (se elimina en v4).
 - **Sí:** tipos generados en `lib/supabase/database.types.ts` con `pnpm db:types`.
 - **Sí:** publishable key y secret key con nombres nuevos (`sb_publishable_`, `sb_secret_`). Claves revocables por separado.
 - **No:** anon key legacy. Formato JWT antiguo.

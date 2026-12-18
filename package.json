@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:new": "supabase migration new",
+    "db:push": "supabase db push --remote",
+    "db:types": "supabase gen types typescript --remote --schema public > lib/supabase/database.types.ts",
+    "supabase:check": "node --env-file=.env.local scripts/supabase-check.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
