@@ -15,6 +15,17 @@ export interface Game {
 
 export const GAMES: Game[] = [
   {
+    id: "asteroides",
+    title: "ASTEROIDES",
+    short: "Pilota tu nave y pulveriza el campo de asteroides.",
+    long: "Una nave solitaria en un espacio sin bordes: lo que sale por un lado vuelve por el otro. Rota, propulsa y dispara para partir las rocas en fragmentos cada vez más pequeños. Atrapa el núcleo 3x para disparar en abanico durante unos segundos.",
+    cat: "SHOOTER",
+    cover: "cover-asteroides",
+    color: "cyan",
+    best: 0,
+    plays: "0",
+  },
+  {
     id: "bloque-buster",
     title: "BLOQUE BUSTER",
     short: "Rebota la pelota y destruye muros de neón.",
