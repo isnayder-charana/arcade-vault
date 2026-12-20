@@ -4,8 +4,15 @@ import { FeatureIcon } from "@/components/feature-icon";
 import { HomeSilhouettes } from "@/components/home-silhouettes";
 import { MiniCard } from "@/components/mini-card";
 import { RevealObserver } from "@/components/reveal-observer";
-import { GAMES, getGame } from "@/lib/games";
-import { FAQ, FEATURES, HOME_STATS, PRICING_PERKS, RECENT_SCORES, TOP_PLAYERS } from "@/lib/home";
+import { getGames } from "@/lib/games";
+import {
+  FAQ,
+  FEATURES,
+  homeStats,
+  PRICING_PERKS,
+  RECENT_SCORES,
+  TOP_PLAYERS,
+} from "@/lib/home";
 
 export const metadata: Metadata = {
   title: "Inicio · Arcade Vault",
@@ -17,7 +24,9 @@ function topRowClass(index: number) {
   return "top-row" + (index < 3 ? ` top${index + 1}` : "");
 }
 
-export default function Home() {
+export default async function Home() {
+  const games = await getGames();
+
   return (
     <div className="home fade-in">
       {/* HERO */}
@@ -61,7 +70,11 @@ export default function Home() {
         </div>
         <div className="feature-grid">
           {FEATURES.map((f, i) => (
-            <div key={f.title} className={"feature-card " + f.color} style={{ transitionDelay: `${i * 80}ms` }}>
+            <div
+              key={f.title}
+              className={"feature-card " + f.color}
+              style={{ transitionDelay: `${i * 80}ms` }}
+            >
               <FeatureIcon kind={f.icon} />
               <div className="ft-title pixel">{f.title}</div>
               <div className="ft-desc">{f.desc}</div>
@@ -78,7 +91,7 @@ export default function Home() {
           <div className="section-rule"></div>
         </div>
         <div className="mini-rail">
-          {GAMES.slice(0, 6).map((g) => (
+          {games.slice(0, 6).map((g) => (
             <MiniCard key={g.id} game={g} />
           ))}
         </div>
@@ -92,8 +105,12 @@ export default function Home() {
       {/* STATS */}
       <section className="home-stats reveal">
         <div className="stats-inner">
-          {HOME_STATS.map((st, i) => (
-            <div key={st.unit} className="stat-block" style={{ transitionDelay: `${i * 90}ms` }}>
+          {homeStats(games.length).map((st, i) => (
+            <div
+              key={st.unit}
+              className="stat-block"
+              style={{ transitionDelay: `${i * 90}ms` }}
+            >
               <div className="stat-n neon-yellow">{st.value}</div>
               <div className="stat-u pixel">{st.unit}</div>
               <div className="stat-s">{st.sub}</div>
@@ -116,10 +133,18 @@ export default function Home() {
             </div>
             <div className="ticker">
               {RECENT_SCORES.map((r, i) => (
-                <div key={r.player + r.gameId} className="tick-row" style={{ animationDelay: `${i * 60}ms` }}>
+                <div
+                  key={r.player + r.gameId}
+                  className="tick-row"
+                  style={{ animationDelay: `${i * 60}ms` }}
+                >
                   <span className={"tk-p neon-" + r.color}>{r.player}</span>
-                  <span className="tk-mid">▸ {getGame(r.gameId)?.title}</span>
-                  <span className="tk-s">+{r.score.toLocaleString("es-ES")}</span>
+                  <span className="tk-mid">
+                    ▸ {games.find((g) => g.id === r.gameId)?.title}
+                  </span>
+                  <span className="tk-s">
+                    +{r.score.toLocaleString("es-ES")}
+                  </span>
                   <span className="tk-t">{r.ago}</span>
                 </div>
               ))}
@@ -128,7 +153,9 @@ export default function Home() {
 
           <div className="activity-card">
             <div className="ac-head">
-              <div className="ac-title pixel neon-magenta">▸ TOP JUGADORES · HOY</div>
+              <div className="ac-title pixel neon-magenta">
+                ▸ TOP JUGADORES · HOY
+              </div>
               <Link href="/salon-de-la-fama" className="lb-link">
                 VER SALÓN →
               </Link>
@@ -136,12 +163,19 @@ export default function Home() {
             <div className="top-list">
               {TOP_PLAYERS.map((r, i) => (
                 <div key={r.rank} className={topRowClass(i)}>
-                  <span className="tp-rk">#{String(r.rank).padStart(2, "0")}</span>
+                  <span className="tp-rk">
+                    #{String(r.rank).padStart(2, "0")}
+                  </span>
                   <span className="tp-bar">
-                    <span className="tp-fill" style={{ width: `${100 - i * 16}%` }}></span>
+                    <span
+                      className="tp-fill"
+                      style={{ width: `${100 - i * 16}%` }}
+                    ></span>
                   </span>
                   <span className="tp-p">{r.player}</span>
-                  <span className="tp-s">{r.score.toLocaleString("es-ES")}</span>
+                  <span className="tp-s">
+                    {r.score.toLocaleString("es-ES")}
+                  </span>
                 </div>
               ))}
             </div>
@@ -198,7 +232,9 @@ export default function Home() {
         <Link href="/games" className="btn xl pulse final-cta">
           INSERTAR MONEDA →
         </Link>
-        <div className="final-tag">Gratis. Sin registro obligatorio. Empieza en segundos.</div>
+        <div className="final-tag">
+          Gratis. Sin registro obligatorio. Empieza en segundos.
+        </div>
       </section>
 
       <RevealObserver />

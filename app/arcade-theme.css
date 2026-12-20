@@ -1308,3 +1308,62 @@ a { color: inherit; text-decoration: none; }
 .terminal-error .term-body .err { color: var(--magenta); }
 .terminal-error .term-body .fail { margin-top: 12px; color: var(--magenta); text-shadow: 0 0 6px rgba(255,0,110,0.45); font-weight: 700; white-space: pre-wrap; }
 .form-error { margin-top: 12px; font-family: var(--pixel); font-size: 9px; letter-spacing: 0.14em; color: var(--magenta); text-shadow: 0 0 6px rgba(255,0,110,0.45); }
+
+/* ===== ERROR BOUNDARY (app/error.tsx): "TILT" ===== */
+.av-tilt { display: flex; justify-content: center; padding: 72px 24px 96px; }
+.tilt-screen {
+  position: relative;
+  width: 100%; max-width: 680px;
+  padding: 56px 40px 44px;
+  text-align: center;
+  background: #050507;
+  border: 1px solid rgba(255, 0, 110, 0.45);
+  box-shadow: 0 0 0 6px #1b1b22, 0 0 0 7px #2a2a35, 0 30px 80px -24px rgba(255, 0, 110, 0.35);
+  overflow: hidden;
+}
+.tilt-screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 4px);
+}
+.tilt-word {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  font-size: clamp(64px, 16vw, 132px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--magenta);
+  text-shadow: 0 0 10px rgba(255, 0, 110, 0.7), 0 0 34px rgba(255, 0, 110, 0.45);
+}
+/* RGB split layers: they shake once on load, then settle slightly offset. */
+.tilt-word::before,
+.tilt-word::after {
+  content: attr(data-text);
+  position: absolute; inset: 0;
+  z-index: -1;
+  text-shadow: none;
+}
+.tilt-word::before { color: var(--cyan); transform: translate(-3px, 0); opacity: 0.8; animation: tilt-shake-a 900ms steps(2, end) 1; }
+.tilt-word::after { color: var(--yellow); transform: translate(3px, 1px); opacity: 0.6; animation: tilt-shake-b 900ms steps(2, end) 1; }
+@keyframes tilt-shake-a {
+  0% { transform: translate(-14px, -2px); }
+  25% { transform: translate(10px, 3px); }
+  50% { transform: translate(-8px, 0); }
+  75% { transform: translate(5px, -2px); }
+  100% { transform: translate(-3px, 0); }
+}
+@keyframes tilt-shake-b {
+  0% { transform: translate(12px, 3px); }
+  25% { transform: translate(-9px, -2px); }
+  50% { transform: translate(7px, 2px); }
+  75% { transform: translate(-4px, 1px); }
+  100% { transform: translate(3px, 1px); }
+}
+.tilt-title { margin: 28px 0 0; font-size: clamp(11px, 2.4vw, 14px); letter-spacing: 0.14em; color: var(--ink); font-weight: 400; }
+.tilt-body { max-width: 46ch; margin: 18px auto 0; font-size: 14px; line-height: 1.7; color: var(--ink-dim); }
+.tilt-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
+.tilt-actions .btn:disabled { opacity: 0.6; cursor: progress; }
+.tilt-actions .btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+.tilt-ref { margin: 28px 0 0; font-size: 11px; color: var(--ink-faint); word-break: break-all; }
+@media (max-width: 520px) { .tilt-screen { padding: 40px 20px 32px; } }
+@media (prefers-reduced-motion: reduce) { .tilt-word::before, .tilt-word::after { animation: none; } }

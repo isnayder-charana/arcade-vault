@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { buttonColorClass, GAMES, getGame } from "@/lib/games";
+import { buttonColorClass, formatPlays, getGame, getGames } from "@/lib/games";
 import { seededScores } from "@/lib/scores";
 
-export function generateStaticParams() {
-  return GAMES.map((game) => ({ id: game.id }));
+export async function generateStaticParams() {
+  const games = await getGames();
+  return games.map((game) => ({ id: game.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/games/[id]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/games/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const game = getGame(id);
+  const game = await getGame(id);
   return { title: game ? `${game.title} · Arcade Vault` : "Arcade Vault" };
 }
 
@@ -34,9 +37,13 @@ function GameDetailSkeleton() {
   );
 }
 
-async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params"] }) {
+async function GameDetail({
+  params,
+}: {
+  params: PageProps<"/games/[id]">["params"];
+}) {
   const { id } = await params;
-  const game = getGame(id);
+  const game = await getGame(id);
   if (!game) notFound();
 
   const top = seededScores(game.id.length * 23 + 7, 5);
@@ -58,11 +65,13 @@ async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params
         <div className="stat-strip">
           <div>
             <div className="l">Mejor puntuación</div>
-            <div className="v">{game.best.toLocaleString("es-ES")}</div>
+            <div className="v">
+              {game.best === null ? "---" : game.best.toLocaleString("es-ES")}
+            </div>
           </div>
           <div>
             <div className="l">Partidas</div>
-            <div className="v">{game.plays}</div>
+            <div className="v">{formatPlays(game.plays)}</div>
           </div>
           <div>
             <div className="l">Categoría</div>
@@ -85,7 +94,10 @@ async function GameDetail({ params }: { params: PageProps<"/games/[id]">["params
         <div className="leaderboard">
           <h3>TOP 5</h3>
           {top.map((row) => (
-            <div key={row.rank} className={"lb-row" + (row.rank <= 3 ? ` top${row.rank}` : "")}>
+            <div
+              key={row.rank}
+              className={"lb-row" + (row.rank <= 3 ? ` top${row.rank}` : "")}
+            >
               <div className="rk">#{String(row.rank).padStart(2, "0")}</div>
               <div className="pl">{row.name}</div>
               <div className="sc">{row.score.toLocaleString("es-ES")}</div>
