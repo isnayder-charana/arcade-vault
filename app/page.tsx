@@ -4,13 +4,14 @@ import { FeatureIcon } from "@/components/feature-icon";
 import { HomeSilhouettes } from "@/components/home-silhouettes";
 import { MiniCard } from "@/components/mini-card";
 import { RevealObserver } from "@/components/reveal-observer";
+import { RelativeTime } from "@/components/relative-time";
 import { getGames } from "@/lib/games";
+import { formatScoreDate, getRecentScores } from "@/lib/leaderboard";
 import {
   FAQ,
   FEATURES,
   homeStats,
   PRICING_PERKS,
-  RECENT_SCORES,
   TOP_PLAYERS,
 } from "@/lib/home";
 
@@ -25,7 +26,7 @@ function topRowClass(index: number) {
 }
 
 export default async function Home() {
-  const games = await getGames();
+  const [games, recent] = await Promise.all([getGames(), getRecentScores()]);
 
   return (
     <div className="home fade-in">
@@ -132,20 +133,26 @@ export default async function Home() {
               <div className="ac-title pixel">▸ ÚLTIMAS PUNTUACIONES</div>
             </div>
             <div className="ticker">
-              {RECENT_SCORES.map((r, i) => (
+              {recent.length === 0 && (
+                <div className="tick-empty">SIN RÉCORDS RECIENTES</div>
+              )}
+              {recent.map((r, i) => (
                 <div
-                  key={r.player + r.gameId}
+                  key={r.createdAt + r.name + r.gameId}
                   className="tick-row"
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
-                  <span className={"tk-p neon-" + r.color}>{r.player}</span>
-                  <span className="tk-mid">
-                    ▸ {games.find((g) => g.id === r.gameId)?.title}
-                  </span>
+                  <span className={"tk-p neon-" + r.color}>{r.name}</span>
+                  <span className="tk-mid">▸ {r.gameTitle}</span>
                   <span className="tk-s">
                     +{r.score.toLocaleString("es-ES")}
                   </span>
-                  <span className="tk-t">{r.ago}</span>
+                  <span className="tk-t">
+                    <RelativeTime
+                      iso={r.createdAt}
+                      fallback={formatScoreDate(r.createdAt)}
+                    />
+                  </span>
                 </div>
               ))}
             </div>

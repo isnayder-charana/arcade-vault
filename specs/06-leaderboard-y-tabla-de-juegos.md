@@ -1,6 +1,6 @@
 # SPEC 06 — Leaderboard y tabla de juegos
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02, SPEC 04, SPEC 05
 > **Fecha:** 2026-12-20
 > **Objetivo:** Mover el catálogo de juegos a una tabla `games` de Supabase y guardar las puntuaciones en una tabla `scores`, para que el Salón de la Fama, el récord y las partidas de cada juego y los récords recientes de la home muestren datos reales.
@@ -226,40 +226,40 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores y genera `/games/<id>` y `/games/<id>/play` para cada fila de `games`.
-- [ ] El remoto tiene las tablas `games` y `scores` con RLS activado, y las vistas `leaderboard` y `game_stats`.
-- [ ] Las migraciones `games_scores` y `seed_games_scores` están versionadas en `supabase/migrations/` y registradas en el remoto.
-- [ ] `games` contiene los mismos juegos que tenía `GAMES`, en el mismo orden.
-- [ ] Solo `asteroides` tiene `playable = true`.
-- [ ] Cada juego tiene exactamente 12 filas con `is_seed = true`.
-- [ ] Un `insert` en `scores` con la publishable key falla por RLS.
-- [ ] Un `select` en `games` y en `leaderboard` con la publishable key funciona.
-- [ ] `git grep "GAMES\b"` no encuentra la constante en el código de la app.
-- [ ] `lib/scores.ts` no existe y `RECENT_SCORES` no existe en `lib/home.ts`.
-- [ ] `SessionProvider` ya no expone `scores` ni `saveScore`.
-- [ ] Biblioteca, home, ficha y página de juego muestran los juegos en el orden de `position`.
-- [ ] La tarjeta y la ficha muestran como récord el `max(score)` del juego y como partidas su número de filas en `scores`.
-- [ ] Un juego sin puntuaciones muestra récord `---` y partidas `0`.
-- [ ] Guardar una puntuación de ASTEROIDES inserta una fila con el nombre en mayúsculas y `is_seed = false`.
-- [ ] Tras guardar, el Salón de la Fama, la ficha y la home reflejan la nueva puntuación sin reiniciar el servidor.
-- [ ] El botón GUARDAR PUNTUACIÓN está deshabilitado mientras guarda, y no se puede guardar dos veces la misma partida.
-- [ ] Guardar con un nombre vacío o solo de espacios muestra `NOMBRE NO VÁLIDO` y no inserta nada.
-- [ ] Llamar a `saveScoreAction` con `gameId: "rocas"` devuelve `JUEGO NO DISPONIBLE` y no inserta nada.
-- [ ] Llamar a `saveScoreAction` con `score` negativo, decimal o mayor que `max_score` devuelve `PUNTUACIÓN NO VÁLIDA` y no inserta nada.
-- [ ] Con Supabase inaccesible, guardar muestra `NO SE PUDO GUARDAR` y permite reintentar.
-- [ ] En juegos con `playable = false` el modal no muestra el input ni el botón de guardar, y sí `ESTE JUEGO AÚN NO GUARDA PUNTUACIONES`.
-- [ ] El Salón de la Fama muestra como máximo 10 filas por juego, ordenadas por puntuación descendente.
-- [ ] Un mismo nombre aparece una sola vez por juego en el Salón de la Fama, con su mejor marca.
-- [ ] Con dos marcas iguales, la más antigua tiene mejor rango.
-- [ ] Un juego sin puntuaciones muestra `---` en el podio y `SIN PUNTUACIONES TODAVÍA. ¡SÉ EL PRIMERO!` en la tabla.
-- [ ] Con usuario mock logueado, "TU MEJOR MARCA" muestra su mejor marca real, su rango real y la fecha real.
-- [ ] Con usuario mock sin marcas en el juego, se muestra `SIN MARCA EN <JUEGO>`.
-- [ ] Sin usuario logueado, la fila "TU MEJOR MARCA" no se muestra.
-- [ ] La home muestra las 7 puntuaciones más recientes con jugador, juego, puntuación y tiempo relativo.
-- [ ] Con `NEXT_PUBLIC_SUPABASE_URL` inválida, `/games` muestra `app/error.tsx` con el botón REINTENTAR (prueba manual, se revierte).
-- [ ] La consola del navegador no muestra errores de hidratación en `/`, `/games` ni `/salon-de-la-fama`.
-- [ ] `lib/supabase/admin.ts` solo se importa desde archivos `"use server"` o servidor.
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores y genera `/games/<id>` y `/games/<id>/play` para cada fila de `games`.
+- [x] El remoto tiene las tablas `games` y `scores` con RLS activado, y las vistas `leaderboard` y `game_stats`.
+- [x] Las migraciones `games_scores` y `seed_games_scores` están versionadas en `supabase/migrations/` y registradas en el remoto.
+- [x] `games` contiene los mismos juegos que tenía `GAMES`, en el mismo orden.
+- [x] Solo `asteroides` tiene `playable = true`.
+- [x] Cada juego tiene exactamente 12 filas con `is_seed = true`.
+- [x] Un `insert` en `scores` con la publishable key falla por RLS.
+- [x] Un `select` en `games` y en `leaderboard` con la publishable key funciona.
+- [x] `git grep "GAMES\b"` no encuentra la constante en el código de la app.
+- [x] `lib/scores.ts` no existe y `RECENT_SCORES` no existe en `lib/home.ts`.
+- [x] `SessionProvider` ya no expone `scores` ni `saveScore`.
+- [x] Biblioteca, home, ficha y página de juego muestran los juegos en el orden de `position`.
+- [x] La tarjeta y la ficha muestran como récord el `max(score)` del juego y como partidas su número de filas en `scores`.
+- [x] Un juego sin puntuaciones muestra récord `---` y partidas `0`.
+- [x] Guardar una puntuación de ASTEROIDES inserta una fila con el nombre en mayúsculas y `is_seed = false`.
+- [x] Tras guardar, el Salón de la Fama, la ficha y la home reflejan la nueva puntuación sin reiniciar el servidor.
+- [x] El botón GUARDAR PUNTUACIÓN está deshabilitado mientras guarda, y no se puede guardar dos veces la misma partida.
+- [x] Guardar con un nombre vacío o solo de espacios muestra `NOMBRE NO VÁLIDO` y no inserta nada.
+- [x] Llamar a `saveScoreAction` con `gameId: "rocas"` devuelve `JUEGO NO DISPONIBLE` y no inserta nada.
+- [x] Llamar a `saveScoreAction` con `score` negativo, decimal o mayor que `max_score` devuelve `PUNTUACIÓN NO VÁLIDA` y no inserta nada.
+- [x] Con Supabase inaccesible, guardar muestra `NO SE PUDO GUARDAR` y permite reintentar.
+- [x] En juegos con `playable = false` el modal no muestra el input ni el botón de guardar, y sí `ESTE JUEGO AÚN NO GUARDA PUNTUACIONES`.
+- [x] El Salón de la Fama muestra como máximo 10 filas por juego, ordenadas por puntuación descendente.
+- [x] Un mismo nombre aparece una sola vez por juego en el Salón de la Fama, con su mejor marca.
+- [x] Con dos marcas iguales, la más antigua tiene mejor rango.
+- [x] Un juego sin puntuaciones muestra `---` en el podio y `SIN PUNTUACIONES TODAVÍA. ¡SÉ EL PRIMERO!` en la tabla.
+- [x] Con usuario mock logueado, "TU MEJOR MARCA" muestra su mejor marca real, su rango real y la fecha real.
+- [x] Con usuario mock sin marcas en el juego, se muestra `SIN MARCA EN <JUEGO>`.
+- [x] Sin usuario logueado, la fila "TU MEJOR MARCA" no se muestra.
+- [x] La home muestra las 7 puntuaciones más recientes con jugador, juego, puntuación y tiempo relativo.
+- [x] Con `NEXT_PUBLIC_SUPABASE_URL` inválida, `/games` muestra `app/error.tsx` con el botón REINTENTAR (prueba manual, se revierte).
+- [x] La consola del navegador no muestra errores de hidratación en `/`, `/games` ni `/salon-de-la-fama`.
+- [x] `lib/supabase/admin.ts` solo se importa desde archivos `"use server"` o servidor.
 
 ---
 

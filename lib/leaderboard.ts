@@ -2,6 +2,7 @@ import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
 
+import type { GameColor } from "@/lib/game-meta";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export interface LeaderboardRow {
@@ -9,6 +10,15 @@ export interface LeaderboardRow {
   name: string;
   score: number;
   date: string; // "dd/mm/aaaa"
+}
+
+export interface RecentScore {
+  name: string;
+  gameId: string;
+  gameTitle: string;
+  color: GameColor;
+  score: number;
+  createdAt: string; // ISO
 }
 
 const TOP = 10;
@@ -62,4 +72,34 @@ export async function getLeaderboards(): Promise<
     (boards[row.game_id] ??= []).push(toLeaderboardRow(row));
   }
   return boards;
+}
+
+// Últimas puntuaciones guardadas, seed incluido. El tiempo relativo se calcula
+// en el cliente: aquí solo va la fecha ISO, que no caduca en la caché.
+export async function getRecentScores(limit = 7): Promise<RecentScore[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("scores");
+
+  const { data, error } = await createPublicClient()
+    .from("scores")
+    .select("name, score, created_at, game_id, games (title, color)")
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(limit);
+  if (error) {
+    throw new Error(
+      `No se pudieron leer los récords recientes: ${error.message}`,
+    );
+  }
+
+  return data.map((row) => ({
+    name: row.name,
+    gameId: row.game_id,
+    gameTitle: row.games.title,
+    // El CHECK de games garantiza el valor.
+    color: row.games.color as GameColor,
+    score: row.score,
+    createdAt: row.created_at,
+  }));
 }
