@@ -1,127 +1,70 @@
-export type GameCategory = "ARCADE" | "PUZZLE" | "SHOOTER" | "VERSUS";
-export type GameColor = "cyan" | "magenta" | "yellow" | "green";
+import "server-only";
 
-export interface Game {
-  id: string;
-  title: string;
-  short: string;
-  long: string;
-  cat: GameCategory;
-  cover: string;
-  color: GameColor;
-  best: number;
-  plays: string;
+import { cacheLife, cacheTag } from "next/cache";
+
+import { createPublicClient } from "@/lib/supabase/public";
+
+import { type Game, type GameCategory, type GameColor } from "@/lib/game-meta";
+
+export {
+  buttonColorClass,
+  CATS,
+  type Game,
+  type GameCategory,
+  type GameColor,
+} from "@/lib/game-meta";
+
+// Catálogo ordenado por `position`, con récord y partidas de `game_stats`.
+// Lleva el tag "scores" porque `best` y `plays` cambian al guardar.
+export async function getGames(): Promise<Game[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("games", "scores");
+
+  const supabase = createPublicClient();
+  const [games, stats] = await Promise.all([
+    supabase.from("games").select("*").order("position"),
+    supabase.from("game_stats").select("*"),
+  ]);
+  if (games.error)
+    throw new Error(`No se pudo leer el catálogo: ${games.error.message}`);
+  if (stats.error)
+    throw new Error(`No se pudo leer game_stats: ${stats.error.message}`);
+
+  const statsById = new Map(stats.data.map((s) => [s.game_id, s]));
+
+  return games.data.map((g) => {
+    const s = statsById.get(g.id);
+    return {
+      id: g.id,
+      title: g.title,
+      short: g.short,
+      long: g.long,
+      // Los CHECK de la tabla garantizan estos valores.
+      cat: g.cat as GameCategory,
+      cover: g.cover,
+      color: g.color as GameColor,
+      playable: g.playable,
+      best: s?.best ?? null,
+      plays: s?.plays ?? 0,
+    };
+  });
 }
 
-export const GAMES: Game[] = [
-  {
-    id: "asteroides",
-    title: "ASTEROIDES",
-    short: "Pilota tu nave y pulveriza el campo de asteroides.",
-    long: "Una nave solitaria en un espacio sin bordes: lo que sale por un lado vuelve por el otro. Rota, propulsa y dispara para partir las rocas en fragmentos cada vez más pequeños. Atrapa el núcleo 3x para disparar en abanico durante unos segundos.",
-    cat: "SHOOTER",
-    cover: "cover-asteroides",
-    color: "cyan",
-    best: 0,
-    plays: "0",
-  },
-  {
-    id: "bloque-buster",
-    title: "BLOQUE BUSTER",
-    short: "Rebota la pelota y destruye muros de neón.",
-    long: "Pilota una nave-paleta y rebota un núcleo de plasma para pulverizar muros de bloques cromáticos. Cada nivel reorganiza la grilla en patrones imposibles. ¿Hasta dónde llegará tu racha?",
-    cat: "ARCADE",
-    cover: "cover-bricks",
-    color: "cyan",
-    best: 28450,
-    plays: "12.4K",
-  },
-  {
-    id: "caida",
-    title: "CAÍDA",
-    short: "Encaja las piezas antes de que el techo te aplaste.",
-    long: "Piezas geométricas descienden desde la oscuridad. Rótalas, encástralas y limpia líneas para sobrevivir. La velocidad aumenta sin piedad cada 10 líneas.",
-    cat: "PUZZLE",
-    cover: "cover-tetro",
-    color: "magenta",
-    best: 184220,
-    plays: "31.8K",
-  },
-  {
-    id: "serpentina",
-    title: "SERPENTINA",
-    short: "Crece sin morder tu propia cola.",
-    long: "Una serpiente de luz recorre la grilla buscando núcleos magenta. Cada bocado la alarga y la hace más veloz. Un movimiento en falso y se devora a sí misma.",
-    cat: "ARCADE",
-    cover: "cover-snake",
-    color: "green",
-    best: 7820,
-    plays: "9.1K",
-  },
-  {
-    id: "gloton",
-    title: "GLOTÓN",
-    short: "Devora puntos y escapa de los fantasmas.",
-    long: "Un círculo glotón patrulla un laberinto coleccionando puntos luminosos. Cuatro espectros lo persiguen, pero cada cierto tiempo aparece una píldora que invierte los papeles.",
-    cat: "ARCADE",
-    cover: "cover-glot",
-    color: "yellow",
-    best: 96400,
-    plays: "27.2K",
-  },
-  {
-    id: "invasores",
-    title: "INVASORES",
-    short: "Defiende el planeta de filas alienígenas.",
-    long: "Olas de pixeles hostiles descienden formación tras formación. Mueve tu cañón en horizontal y abre fuego con precisión, antes de que toquen la superficie.",
-    cat: "SHOOTER",
-    cover: "cover-invaders",
-    color: "green",
-    best: 54190,
-    plays: "18.0K",
-  },
-  {
-    id: "rocas",
-    title: "ROCAS",
-    short: "Pulveriza asteroides en gravedad cero.",
-    long: "Tu nave triangular flota en vacío absoluto. Dispara y rota para dividir rocas en fragmentos cada vez más pequeños. Cuidado con los OVNIs en el horizonte.",
-    cat: "SHOOTER",
-    cover: "cover-rocas",
-    color: "yellow",
-    best: 41200,
-    plays: "15.6K",
-  },
-  {
-    id: "ranaria",
-    title: "RANARIA",
-    short: "Cruza la autopista de pixeles.",
-    long: "Salta entre carriles de coches a toda velocidad y troncos a la deriva en el río. Llega a los nenúfares antes de que se acabe el tiempo.",
-    cat: "ARCADE",
-    cover: "cover-rana",
-    color: "green",
-    best: 18900,
-    plays: "6.4K",
-  },
-  {
-    id: "duelo-pixel",
-    title: "DUELO PIXEL",
-    short: "Dos paletas. Una pelota. Reflejos máximos.",
-    long: "El duelo más puro: dos paletas verticales se enfrentan por rebotar una pelota luminosa. Modo solitario contra la CPU o partida local a dos jugadores.",
-    cat: "VERSUS",
-    cover: "cover-duelo",
-    color: "cyan",
-    best: 24,
-    plays: "4.2K",
-  },
-];
+export async function getGame(id: string): Promise<Game | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("games", "scores");
 
-export const CATS = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"] as const;
-
-export function getGame(id: string): Game | undefined {
-  return GAMES.find((game) => game.id === id);
+  const games = await getGames();
+  return games.find((game) => game.id === id) ?? null;
 }
 
-// The theme only defines .btn.magenta and .btn.yellow; cyan and green use the default .btn.
-export function buttonColorClass(color: GameColor): string {
-  return color === "magenta" || color === "yellow" ? color : "";
+const playsFormat = new Intl.NumberFormat("en", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+export function formatPlays(plays: number): string {
+  return playsFormat.format(plays);
 }

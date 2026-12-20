@@ -2,16 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { GamePlayer } from "@/components/game-player";
-import { GAMES, getGame } from "@/lib/games";
+import { getGame, getGames } from "@/lib/games";
 
-export function generateStaticParams() {
-  return GAMES.map((game) => ({ id: game.id }));
+export async function generateStaticParams() {
+  const games = await getGames();
+  return games.map((game) => ({ id: game.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/games/[id]/play">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/games/[id]/play">): Promise<Metadata> {
   const { id } = await params;
-  const game = getGame(id);
-  return { title: game ? `Jugando ${game.title} · Arcade Vault` : "Arcade Vault" };
+  const game = await getGame(id);
+  return {
+    title: game ? `Jugando ${game.title} · Arcade Vault` : "Arcade Vault",
+  };
 }
 
 // `params` is URL data: it is read inside <Suspense> so the shared App Shell
@@ -35,9 +40,13 @@ function PlayerSkeleton() {
   );
 }
 
-async function Player({ params }: { params: PageProps<"/games/[id]/play">["params"] }) {
+async function Player({
+  params,
+}: {
+  params: PageProps<"/games/[id]/play">["params"];
+}) {
   const { id } = await params;
-  const game = getGame(id);
+  const game = await getGame(id);
   if (!game) notFound();
 
   return <GamePlayer game={game} />;

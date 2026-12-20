@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
-import { buttonColorClass, type Game } from "@/lib/games";
+import { buttonColorClass, type Game } from "@/lib/game-meta";
 
 export function GameCard({ game }: { game: Game }) {
   const router = useRouter();
@@ -42,7 +42,9 @@ export function GameCard({ game }: { game: Game }) {
         <div className="row">
           <div className="score-badge">
             <span>MEJOR PUNTUACIÓN</span>
-            <b>{game.best.toLocaleString("es-ES")}</b>
+            <b>
+              {game.best === null ? "---" : game.best.toLocaleString("es-ES")}
+            </b>
           </div>
           <button
             type="button"

@@ -1,7 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { type MouseEvent, useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
+import {
+  type MouseEvent,
+  useEffect,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
+import { saveScoreAction } from "@/app/games/[id]/play/actions";
 import { GameCanvas } from "@/components/game-canvas";
 import { useSession } from "@/components/session-provider";
 import { ENGINES } from "@/lib/engines";
@@ -15,6 +24,7 @@ interface PlayState {
   paused: boolean;
   over: boolean;
   saved: boolean;
+  saveError: string | null;
   run: number; // bumped on restart: remounts the real game's canvas
 }
 
@@ -24,16 +34,27 @@ type PlayAction =
   | { type: "togglePause" }
   | { type: "end" }
   | { type: "saved" }
+  | { type: "saveFailed"; error: string }
   | { type: "restart" };
 
-const INITIAL: PlayState = { score: 0, lives: 3, level: 1, paused: false, over: false, saved: false, run: 0 };
+const INITIAL: PlayState = {
+  score: 0,
+  lives: 3,
+  level: 1,
+  paused: false,
+  over: false,
+  saved: false,
+  saveError: null,
+  run: 0,
+};
 
 function reducer(state: PlayState, action: PlayAction): PlayState {
   switch (action.type) {
     case "tick": {
       // Simulated scoring from the template: level goes up near every 2500 points.
       const score = state.score + action.points;
-      const level = score > 0 && score % 2500 < 100 ? state.level + 1 : state.level;
+      const level =
+        score > 0 && score % 2500 < 100 ? state.level + 1 : state.level;
       return { ...state, score, level };
     }
     case "stats":
@@ -43,17 +64,20 @@ function reducer(state: PlayState, action: PlayAction): PlayState {
     case "end":
       return { ...state, over: true };
     case "saved":
-      return { ...state, saved: true };
+      return { ...state, saved: true, saveError: null };
+    case "saveFailed":
+      return { ...state, saveError: action.error };
     case "restart":
       return { ...INITIAL, run: state.run + 1 };
   }
 }
 
 export function GamePlayer({ game }: { game: Game }) {
-  const { user, saveScore } = useSession();
+  const { user } = useSession();
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const [name, setName] = useState(user ? user.name : "INVITADO");
-  const { score, lives, level, paused, over, saved, run } = state;
+  const { score, lives, level, paused, over, saved, saveError, run } = state;
+  const [saving, startSaving] = useTransition();
   // Real engine for this game, if registered. Otherwise the decorative arena.
   const createEngine = ENGINES[game.id];
   const engineRef = useRef<GameEngine | null>(null);
@@ -63,7 +87,11 @@ export function GamePlayer({ game }: { game: Game }) {
   // Games with a real engine get their score from the engine instead.
   useEffect(() => {
     if (createEngine || over || paused) return;
-    const t = setInterval(() => dispatch({ type: "tick", points: Math.floor(10 + Math.random() * 90) }), 220);
+    const t = setInterval(
+      () =>
+        dispatch({ type: "tick", points: Math.floor(10 + Math.random() * 90) }),
+      220,
+    );
     return () => clearInterval(t);
   }, [createEngine, over, paused]);
 
@@ -92,9 +120,22 @@ export function GamePlayer({ game }: { game: Game }) {
     dispatch({ type: "end" });
   };
 
+  // Guardado real en Supabase. El botón queda deshabilitado mientras guarda y
+  // desaparece al guardar, así una partida no se guarda dos veces.
   const save = () => {
-    saveScore({ game: game.id, score, name });
-    dispatch({ type: "saved" });
+    if (saving || saved) return;
+    startSaving(async () => {
+      try {
+        const result = await saveScoreAction({ gameId: game.id, name, score });
+        dispatch(
+          result.ok
+            ? { type: "saved" }
+            : { type: "saveFailed", error: result.error },
+        );
+      } catch {
+        dispatch({ type: "saveFailed", error: "NO SE PUDO GUARDAR" });
+      }
+    });
   };
 
   return (
@@ -174,27 +215,62 @@ export function GamePlayer({ game }: { game: Game }) {
 
       {over && (
         <div className="modal-bd">
-          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="game-over-title"
+          >
             <h2 id="game-over-title">FIN DEL JUEGO</h2>
             <div className="final-label">PUNTUACIÓN FINAL</div>
             <div className="final">{score.toLocaleString("es-ES")}</div>
-            {!saved ? (
-              <div className="input-row">
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value.toUpperCase().slice(0, 10))}
-                  placeholder="TUS INICIALES"
-                  aria-label="Tus iniciales"
-                />
-                <button type="button" className="btn yellow" onClick={save}>
-                  GUARDAR PUNTUACIÓN
-                </button>
+            {!game.playable ? (
+              <div className="save-note">
+                ESTE JUEGO AÚN NO GUARDA PUNTUACIONES
               </div>
+            ) : !saved ? (
+              <>
+                <div className="input-row">
+                  <input
+                    value={name}
+                    onChange={(e) =>
+                      setName(e.target.value.toUpperCase().slice(0, 10))
+                    }
+                    placeholder="TUS INICIALES"
+                    aria-label="Tus iniciales"
+                    disabled={saving}
+                  />
+                  <button
+                    type="button"
+                    className="btn yellow"
+                    onClick={save}
+                    disabled={saving}
+                    aria-busy={saving}
+                  >
+                    {saving
+                      ? "GUARDANDO…"
+                      : saveError === "NO SE PUDO GUARDAR"
+                        ? "REINTENTAR"
+                        : "GUARDAR PUNTUACIÓN"}
+                  </button>
+                </div>
+                {saveError && !saving && (
+                  <div className="form-error" role="alert">
+                    ▸ {saveError}
+                  </div>
+                )}
+              </>
             ) : (
-              <div className="toast-saved">▸ PUNTUACIÓN GUARDADA_</div>
+              <div className="toast-saved" role="status">
+                ▸ PUNTUACIÓN GUARDADA_
+              </div>
             )}
             <div className="actions">
-              <button type="button" className="btn" onClick={() => dispatch({ type: "restart" })}>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => dispatch({ type: "restart" })}
+              >
                 JUGAR DE NUEVO
               </button>
               <Link href="/games" className="btn magenta">
