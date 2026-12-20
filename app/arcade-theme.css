@@ -592,6 +592,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 13px;
 }
 .lb-row .rk { font-family: var(--pixel); font-size: 11px; color: var(--ink-faint); }
+.lb-row.lb-empty { display: block; text-align: center; font-family: var(--pixel); font-size: 9px; letter-spacing: 0.14em; line-height: 1.8; color: var(--ink-dim); }
 .lb-row .pl { color: var(--ink); }
 .lb-row .sc { text-align: right; font-family: var(--pixel); font-size: 12px; color: var(--cyan); }
 .lb-row.top1 .rk, .lb-row.top1 .sc { color: var(--gold); text-shadow: 0 0 6px rgba(255,207,58,0.6); }
@@ -783,6 +784,15 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--mono);
 }
 .modal .input-row input:focus { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0,245,255,0.35); }
+.modal .input-row .btn:disabled,
+.modal .input-row input:disabled { opacity: 0.6; cursor: progress; }
+.modal .form-error { margin: 0 0 4px; }
+/* Games without a real engine: the modal explains why there is no save. */
+.modal .save-note {
+  margin: 22px 0 6px;
+  font-family: var(--pixel); font-size: 9px; letter-spacing: 0.14em; line-height: 1.8;
+  color: var(--ink-dim);
+}
 .modal .actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
 .toast-saved {
   font-family: var(--pixel);
@@ -937,6 +947,13 @@ a { color: inherit; text-decoration: none; }
   color: var(--yellow); letter-spacing: 0.16em; background: rgba(245,255,0,0.04);
   border-bottom: 1px solid var(--line-2);
 }
+/* Empty ranking and "TU MEJOR MARCA" without a score: one full-width message. */
+.hall-table .tr.empty {
+  display: block; text-align: center;
+  font-family: var(--pixel); font-size: 9px; letter-spacing: 0.14em; line-height: 1.8;
+  color: var(--ink-dim);
+}
+.hall-table .tr.you.empty { text-align: left; color: var(--yellow); }
 @keyframes rise {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }

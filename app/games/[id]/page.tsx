@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { buttonColorClass, formatPlays, getGame, getGames } from "@/lib/games";
-import { seededScores } from "@/lib/scores";
+import { getLeaderboards } from "@/lib/leaderboard";
 
 export async function generateStaticParams() {
   const games = await getGames();
@@ -46,7 +46,7 @@ async function GameDetail({
   const game = await getGame(id);
   if (!game) notFound();
 
-  const top = seededScores(game.id.length * 23 + 7, 5);
+  const top = ((await getLeaderboards())[game.id] ?? []).slice(0, 5);
 
   return (
     <div className="av-detail fade-in">
@@ -93,6 +93,11 @@ async function GameDetail({
 
         <div className="leaderboard">
           <h3>TOP 5</h3>
+          {top.length === 0 && (
+            <div className="lb-row lb-empty">
+              SIN PUNTUACIONES TODAVÍA. ¡SÉ EL PRIMERO!
+            </div>
+          )}
           {top.map((row) => (
             <div
               key={row.rank}

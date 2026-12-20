@@ -1,29 +1,82 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { getPlayerBestAction } from "@/app/salon-de-la-fama/actions";
 import { useSession } from "@/components/session-provider";
-import type { Game } from "@/lib/games";
-import { seededScores } from "@/lib/scores";
+import type { Game } from "@/lib/game-meta";
+import type { LeaderboardRow } from "@/lib/leaderboard";
 
 const TOP_CLASS = [" top1", " top2", " top3"];
 
-export function HallOfFame({ games }: { games: Game[] }) {
-  const { user, scores } = useSession();
+// Result of getPlayerBestAction, keyed by the game and name it was asked for,
+// so a stale answer is never shown for another tab or user.
+type PlayerBest =
+  | { key: string; status: "done"; row: LeaderboardRow | null }
+  | { key: string; status: "error" };
+
+function PodiumSlot({
+  row,
+  place,
+  className,
+}: {
+  row: LeaderboardRow | undefined;
+  place: 1 | 2 | 3;
+  className: string;
+}) {
+  const gold = place === 1;
+  return (
+    <div className={"podium-slot " + className}>
+      {gold && (
+        <div className="pixel text-[9px] text-gold tracking-[0.18em]!">
+          CAMPEÓN
+        </div>
+      )}
+      <div className={"rank-num" + (gold ? " mt-1 text-[36px]!" : "")}>
+        {String(place).padStart(2, "0")}
+      </div>
+      <div className="name">{row?.name ?? "---"}</div>
+      <div className={"score" + (gold ? " text-[20px]!" : "")}>
+        {row ? row.score.toLocaleString("es-ES") : "---"}
+      </div>
+      <div className="date">{row?.date ?? "---"}</div>
+    </div>
+  );
+}
+
+export function HallOfFame({
+  games,
+  leaderboards,
+}: {
+  games: Game[];
+  leaderboards: Record<string, LeaderboardRow[]>;
+}) {
+  const { user } = useSession();
   const [tab, setTab] = useState(games[0]?.id ?? "");
-  const rows = useMemo(() => seededScores(tab.length * 23 + 7, 12), [tab]);
+  const rows = leaderboards[tab] ?? [];
   const game = games.find((g) => g.id === tab) ?? games[0];
 
-  // "TU MEJOR MARCA": highest in-memory saved score for this game; otherwise
-  // the template's fictional value. Rank and date stay fictional (no real ranking).
-  const best = scores
-    .filter((s) => s.game === tab)
-    .reduce<number | null>(
-      (max, s) => (max === null || s.score > max ? s.score : max),
-      null,
-    );
-  const youRank = Math.floor(8 + (tab.length % 4));
-  const youScore = best ?? (rows[5].score - 2400 || 9999);
+  // "TU MEJOR MARCA": real best and rank of the mock user's name in this game.
+  const userName = user?.name ?? null;
+  const bestKey = userName ? `${tab}|${userName}` : null;
+  const [best, setBest] = useState<PlayerBest | null>(null);
+
+  useEffect(() => {
+    if (!bestKey || !userName) return;
+    let active = true;
+    getPlayerBestAction(tab, userName)
+      .then((row) => {
+        if (active) setBest({ key: bestKey, status: "done", row });
+      })
+      .catch(() => {
+        if (active) setBest({ key: bestKey, status: "error" });
+      });
+    return () => {
+      active = false;
+    };
+  }, [bestKey, tab, userName]);
+
+  const current = best && best.key === bestKey ? best : null;
 
   return (
     <div className="av-hall fade-in">
@@ -48,29 +101,9 @@ export function HallOfFame({ games }: { games: Game[] }) {
       </div>
 
       <div className="podium">
-        <div className="podium-slot silver">
-          <div className="rank-num">02</div>
-          <div className="name">{rows[1].name}</div>
-          <div className="score">{rows[1].score.toLocaleString("es-ES")}</div>
-          <div className="date">{rows[1].date}</div>
-        </div>
-        <div className="podium-slot gold">
-          <div className="pixel text-[9px] text-gold tracking-[0.18em]!">
-            CAMPEÓN
-          </div>
-          <div className="rank-num mt-1 text-[36px]!">01</div>
-          <div className="name">{rows[0].name}</div>
-          <div className="score text-[20px]!">
-            {rows[0].score.toLocaleString("es-ES")}
-          </div>
-          <div className="date">{rows[0].date}</div>
-        </div>
-        <div className="podium-slot bronze">
-          <div className="rank-num">03</div>
-          <div className="name">{rows[2].name}</div>
-          <div className="score">{rows[2].score.toLocaleString("es-ES")}</div>
-          <div className="date">{rows[2].date}</div>
-        </div>
+        <PodiumSlot row={rows[1]} place={2} className="silver" />
+        <PodiumSlot row={rows[0]} place={1} className="gold" />
+        <PodiumSlot row={rows[2]} place={3} className="bronze" />
       </div>
 
       <div className="hall-table">
@@ -80,6 +113,11 @@ export function HallOfFame({ games }: { games: Game[] }) {
           <div>PUNTUACIÓN</div>
           <div>FECHA</div>
         </div>
+        {rows.length === 0 && (
+          <div key={tab + "-empty"} className="tr empty">
+            SIN PUNTUACIONES TODAVÍA. ¡SÉ EL PRIMERO!
+          </div>
+        )}
         {rows.map((r, i) => (
           <div
             key={tab + r.name}
@@ -92,22 +130,33 @@ export function HallOfFame({ games }: { games: Game[] }) {
             <div className="dt">{r.date}</div>
           </div>
         ))}
-        {user && (
+        {user && game && (
           <>
             <div className="tr you-label">▸ TU MEJOR MARCA EN {game.title}</div>
-            <div
-              className="tr you"
-              style={{ animationDelay: `${rows.length * 50 + 50}ms` }}
-            >
-              <div className="rk text-yellow!">
-                #{String(youRank).padStart(2, "0")}
+            {current?.status === "done" && current.row ? (
+              <div
+                key={current.key}
+                className="tr you"
+                style={{ animationDelay: `${rows.length * 50 + 50}ms` }}
+              >
+                <div className="rk text-yellow!">
+                  #{String(current.row.rank).padStart(2, "0")}
+                </div>
+                <div className="pl text-yellow!">{current.row.name}</div>
+                <div className="sc text-yellow! text-shadow-[0_0_6px_rgba(245,255,0,0.5)]!">
+                  {current.row.score.toLocaleString("es-ES")}
+                </div>
+                <div className="dt">{current.row.date}</div>
               </div>
-              <div className="pl text-yellow!">{user.name}</div>
-              <div className="sc text-yellow! text-shadow-[0_0_6px_rgba(245,255,0,0.5)]!">
-                {youScore.toLocaleString("es-ES")}
+            ) : (
+              <div className="tr you empty" aria-live="polite">
+                {!current
+                  ? "BUSCANDO TU MARCA…"
+                  : current.status === "error"
+                    ? "NO SE PUDO CARGAR TU MARCA"
+                    : `SIN MARCA EN ${game.title}`}
               </div>
-              <div className="dt">11/05/2026</div>
-            </div>
+            )}
           </>
         )}
       </div>
