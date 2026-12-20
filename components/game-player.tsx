@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useLayoutEffect, useReducer, useState } from "react";
+import { GameCanvas } from "@/components/game-canvas";
 import { useSession } from "@/components/session-provider";
+import { ENGINES } from "@/lib/engines";
+import type { EngineStats } from "@/lib/engines/types";
 import type { Game } from "@/lib/games";
 
 interface PlayState {
@@ -12,16 +15,18 @@ interface PlayState {
   paused: boolean;
   over: boolean;
   saved: boolean;
+  run: number; // bumped on restart: remounts the real game's canvas
 }
 
 type PlayAction =
   | { type: "tick"; points: number }
+  | { type: "stats"; stats: EngineStats }
   | { type: "togglePause" }
   | { type: "end" }
   | { type: "saved" }
   | { type: "restart" };
 
-const INITIAL: PlayState = { score: 0, lives: 3, level: 1, paused: false, over: false, saved: false };
+const INITIAL: PlayState = { score: 0, lives: 3, level: 1, paused: false, over: false, saved: false, run: 0 };
 
 function reducer(state: PlayState, action: PlayAction): PlayState {
   switch (action.type) {
@@ -31,6 +36,8 @@ function reducer(state: PlayState, action: PlayAction): PlayState {
       const level = score > 0 && score % 2500 < 100 ? state.level + 1 : state.level;
       return { ...state, score, level };
     }
+    case "stats":
+      return { ...state, ...action.stats };
     case "togglePause":
       return { ...state, paused: !state.paused };
     case "end":
@@ -38,7 +45,7 @@ function reducer(state: PlayState, action: PlayAction): PlayState {
     case "saved":
       return { ...state, saved: true };
     case "restart":
-      return INITIAL;
+      return { ...INITIAL, run: state.run + 1 };
   }
 }
 
@@ -46,15 +53,25 @@ export function GamePlayer({ game }: { game: Game }) {
   const { user, saveScore } = useSession();
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const [name, setName] = useState(user ? user.name : "INVITADO");
-  const { score, lives, level, paused, over, saved } = state;
+  const { score, lives, level, paused, over, saved, run } = state;
+  // Real engine for this game, if registered. Otherwise the decorative arena.
+  const createEngine = ENGINES[game.id];
 
   // Random points are generated only on the client, inside the interval.
   // The interval is cleared on pause, on game over and on unmount.
+  // Games with a real engine get their score from the engine instead.
   useEffect(() => {
-    if (over || paused) return;
+    if (createEngine || over || paused) return;
     const t = setInterval(() => dispatch({ type: "tick", points: Math.floor(10 + Math.random() * 90) }), 220);
     return () => clearInterval(t);
-  }, [over, paused]);
+  }, [createEngine, over, paused]);
+
+  // Next hides left routes with <Activity>: the engine is destroyed, so the
+  // match state is reset too and coming back starts a fresh game.
+  useLayoutEffect(() => {
+    if (!createEngine) return;
+    return () => dispatch({ type: "restart" });
+  }, [createEngine]);
 
   const save = () => {
     saveScore({ game: game.id, score, name });
@@ -97,14 +114,25 @@ export function GamePlayer({ game }: { game: Game }) {
 
       <div className="crt">
         <div className="crt-screen">
-          {/* Decorative arena: no game logic in this spec. */}
-          <div className="game-arena">
-            <div className="grid-floor"></div>
-            <div className="enemy e1"></div>
-            <div className="enemy e2"></div>
-            <div className="enemy e3"></div>
-            <div className="player-ship"></div>
-          </div>
+          {createEngine ? (
+            <GameCanvas
+              key={run}
+              createEngine={createEngine}
+              title={game.title}
+              onStats={(stats) => dispatch({ type: "stats", stats })}
+              onGameOver={() => dispatch({ type: "end" })}
+              onPauseToggle={() => {}}
+            />
+          ) : (
+            /* Decorative arena for games without an engine yet. */
+            <div className="game-arena">
+              <div className="grid-floor"></div>
+              <div className="enemy e1"></div>
+              <div className="enemy e2"></div>
+              <div className="enemy e3"></div>
+              <div className="player-ship"></div>
+            </div>
+          )}
           {paused && (
             <div className="crt-content z-5 bg-black/60">
               <div>
