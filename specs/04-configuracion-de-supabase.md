@@ -1,6 +1,6 @@
 # SPEC 04 — Configuración de Supabase
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02, SPEC 03
 > **Fecha:** 2026-12-15
 > **Objetivo:** Conectar la aplicación Next.js al proyecto Supabase remoto existente con clientes tipados, migraciones versionadas y un script que verifica la conexión, sin implementar todavía Auth ni tablas de producto.
@@ -131,25 +131,25 @@ Antes de escribir código Next-específico, leer en `node_modules/next/dist/docs
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores.
-- [ ] `pnpm exec supabase --version` funciona sin instalación global.
-- [ ] Existen `supabase/config.jsonc` y `supabase/migrations/<timestamp>_init.sql` versionados.
-- [ ] El proyecto remoto registra la migración `init` en su historial.
-- [ ] El proyecto remoto sigue con 0 tablas en `public`.
-- [ ] `lib/supabase/database.types.ts` existe y exporta `Database`.
-- [ ] `pnpm db:types` regenera `lib/supabase/database.types.ts` sin cambios si el esquema no cambió.
-- [ ] `lib/supabase/client.ts`, `server.ts` y `admin.ts` exportan clientes tipados con `Database`.
-- [ ] `lib/supabase/admin.ts` contiene `import "server-only"`.
-- [ ] Importar `lib/supabase/admin.ts` desde un componente `"use client"` hace fallar `pnpm build` (prueba manual, se revierte).
-- [ ] `pnpm supabase:check` con `.env.local` correcto imprime `✔ publishable key OK` y `✔ secret key OK` y sale con código `0`.
-- [ ] `pnpm supabase:check` con una `SUPABASE_SECRET_KEY` inválida imprime `✘` para la secret key y sale con código `1`.
-- [ ] `pnpm supabase:check` sin `NEXT_PUBLIC_SUPABASE_URL` muestra el mensaje "Falta la variable de entorno NEXT_PUBLIC_SUPABASE_URL" y sale con código `1`.
-- [ ] `.env.example` documenta las 3 variables sin valores.
-- [ ] Ninguna clave real (`sb_publishable_`, `sb_secret_`) aparece en archivos versionados (`git grep`).
-- [ ] Ninguna variable `NEXT_PUBLIC_` contiene la secret key.
-- [ ] `.mcp.json` está versionado.
-- [ ] Las páginas existentes (`/`, `/games`, `/games/<id>/play`, `/login`, `/about`, `/salon-de-la-fama`) se comportan igual que antes.
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores.
+- [x] `pnpm exec supabase --version` funciona sin instalación global.
+- [x] Existen `supabase/config.jsonc` y `supabase/migrations/<timestamp>_init.sql` versionados.
+- [x] El proyecto remoto registra la migración `init` en su historial.
+- [x] El proyecto remoto sigue con 0 tablas en `public`.
+- [x] `lib/supabase/database.types.ts` existe y exporta `Database`.
+- [x] `pnpm db:types` regenera `lib/supabase/database.types.ts` sin cambios si el esquema no cambió.
+- [x] `lib/supabase/client.ts`, `server.ts` y `admin.ts` exportan clientes tipados con `Database`.
+- [x] `lib/supabase/admin.ts` contiene `import "server-only"`.
+- [x] Importar `lib/supabase/admin.ts` desde un componente `"use client"` hace fallar `pnpm build` (prueba manual, se revierte).
+- [x] `pnpm supabase:check` con `.env.local` correcto imprime `✔ publishable key OK` y `✔ secret key OK` y sale con código `0`.
+- [x] `pnpm supabase:check` con una `SUPABASE_SECRET_KEY` inválida imprime `✘` para la secret key y sale con código `1`.
+- [x] `pnpm supabase:check` sin `NEXT_PUBLIC_SUPABASE_URL` muestra el mensaje "Falta la variable de entorno NEXT_PUBLIC_SUPABASE_URL" y sale con código `1`.
+- [x] `.env.example` documenta las 3 variables sin valores.
+- [x] Ninguna clave real (`sb_publishable_`, `sb_secret_`) aparece en archivos versionados (`git grep`).
+- [x] Ninguna variable `NEXT_PUBLIC_` contiene la secret key.
+- [x] `.mcp.json` está versionado.
+- [x] Las páginas existentes (`/`, `/games`, `/games/<id>/play`, `/login`, `/about`, `/salon-de-la-fama`) se comportan igual que antes.
 
 ---
 
