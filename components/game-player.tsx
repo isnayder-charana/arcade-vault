@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useReducer, useState } from "react";
+import { type MouseEvent, useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import { GameCanvas } from "@/components/game-canvas";
 import { useSession } from "@/components/session-provider";
 import { ENGINES } from "@/lib/engines";
-import type { EngineStats } from "@/lib/engines/types";
+import type { EngineStats, GameEngine } from "@/lib/engines/types";
 import type { Game } from "@/lib/games";
 
 interface PlayState {
@@ -56,6 +56,7 @@ export function GamePlayer({ game }: { game: Game }) {
   const { score, lives, level, paused, over, saved, run } = state;
   // Real engine for this game, if registered. Otherwise the decorative arena.
   const createEngine = ENGINES[game.id];
+  const engineRef = useRef<GameEngine | null>(null);
 
   // Random points are generated only on the client, inside the interval.
   // The interval is cleared on pause, on game over and on unmount.
@@ -72,6 +73,24 @@ export function GamePlayer({ game }: { game: Game }) {
     if (!createEngine) return;
     return () => dispatch({ type: "restart" });
   }, [createEngine]);
+
+  // With a real engine the HUD buttons drop focus after a click: the engine
+  // ignores the keyboard while a button is focused.
+  const releaseFocus = (e: MouseEvent<HTMLButtonElement>) => {
+    if (createEngine) e.currentTarget.blur();
+  };
+
+  const togglePause = (e: MouseEvent<HTMLButtonElement>) => {
+    releaseFocus(e);
+    dispatch({ type: "togglePause" });
+  };
+
+  // FIN: stop the engine without onGameOver and open the modal with the current score.
+  const finish = (e: MouseEvent<HTMLButtonElement>) => {
+    releaseFocus(e);
+    engineRef.current?.end();
+    dispatch({ type: "end" });
+  };
 
   const save = () => {
     saveScore({ game: game.id, score, name });
@@ -100,10 +119,10 @@ export function GamePlayer({ game }: { game: Game }) {
           </div>
         </div>
         <div className="hud-actions">
-          <button type="button" className="btn yellow" onClick={() => dispatch({ type: "togglePause" })}>
+          <button type="button" className="btn yellow" onClick={togglePause}>
             {paused ? "REANUDAR" : "PAUSA"}
           </button>
-          <button type="button" className="btn magenta" onClick={() => dispatch({ type: "end" })}>
+          <button type="button" className="btn magenta" onClick={finish}>
             FIN
           </button>
           <Link href={`/games/${game.id}`} className="btn ghost">
@@ -119,9 +138,11 @@ export function GamePlayer({ game }: { game: Game }) {
               key={run}
               createEngine={createEngine}
               title={game.title}
+              paused={paused}
+              engineRef={engineRef}
               onStats={(stats) => dispatch({ type: "stats", stats })}
               onGameOver={() => dispatch({ type: "end" })}
-              onPauseToggle={() => {}}
+              onPauseToggle={() => dispatch({ type: "togglePause" })}
             />
           ) : (
             /* Decorative arena for games without an engine yet. */

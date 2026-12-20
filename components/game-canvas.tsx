@@ -1,11 +1,18 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef } from "react";
-import type { CreateEngine, EngineStats } from "@/lib/engines/types";
+import { type RefObject, useEffect, useEffectEvent, useRef } from "react";
+import type {
+  CreateEngine,
+  EngineStats,
+  GameEngine,
+} from "@/lib/engines/types";
 
 interface GameCanvasProps {
   createEngine: CreateEngine;
   title: string;
+  paused: boolean;
+  // Filled with the live engine so the parent can call end() (FIN button).
+  engineRef: RefObject<GameEngine | null>;
   onStats: (stats: EngineStats) => void;
   onGameOver: (finalScore: number) => void;
   onPauseToggle: () => void;
@@ -16,11 +23,14 @@ interface GameCanvasProps {
 export function GameCanvas({
   createEngine,
   title,
+  paused,
+  engineRef,
   onStats,
   onGameOver,
   onPauseToggle,
 }: GameCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const localEngineRef = useRef<GameEngine | null>(null);
 
   // Effect events always see the latest props, so the engine is never recreated for them.
   const handleStats = useEffectEvent((stats: EngineStats) => onStats(stats));
@@ -28,6 +38,9 @@ export function GameCanvas({
     onGameOver(finalScore),
   );
   const handlePauseToggle = useEffectEvent(() => onPauseToggle());
+  const setParentRef = useEffectEvent((engine: GameEngine | null) => {
+    engineRef.current = engine;
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -37,8 +50,22 @@ export function GameCanvas({
       onGameOver: (finalScore) => handleGameOver(finalScore),
       onPauseToggle: () => handlePauseToggle(),
     });
-    return () => engine.destroy();
+    localEngineRef.current = engine;
+    setParentRef(engine);
+    return () => {
+      engine.destroy();
+      localEngineRef.current = null;
+      setParentRef(null);
+    };
   }, [createEngine]);
+
+  // Declared after the creation effect, so the engine already exists here.
+  useEffect(() => {
+    const engine = localEngineRef.current;
+    if (!engine) return;
+    if (paused) engine.pause();
+    else engine.resume();
+  }, [paused]);
 
   // Logical size 800×600; CSS scales it to the 4:3 CRT screen.
   return (
