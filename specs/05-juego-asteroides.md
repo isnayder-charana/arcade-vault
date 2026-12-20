@@ -1,6 +1,6 @@
 # SPEC 05 — Juego Asteroides
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-19
 > **Objetivo:** Añadir ASTEROIDES como juego nuevo del catálogo, jugable de verdad en `/games/asteroides/play`, portando a TypeScript el juego de `references/started-games/02-asteroids/` e integrándolo con el HUD y el modal de fin de partida de la plataforma.
@@ -150,31 +150,31 @@ Antes de escribir código Next-específico, revisar en `node_modules/next/dist/d
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores y genera `/games/asteroides` y `/games/asteroides/play`.
-- [ ] ASTEROIDES aparece en primera posición en `/games` y en la home, con la portada `cover-asteroides`.
-- [ ] La ficha `/games/asteroides` muestra categoría SHOOTER, récord `0` y partidas `0`.
-- [ ] ROCAS sigue en el catálogo con sus datos y portada originales.
-- [ ] En `/games/asteroides/play`, `←` y `→` rotan la nave, `↑` propulsa y `Espacio` dispara.
-- [ ] Las rocas grandes se parten en medianas y las medianas en pequeñas. Valen 20, 50 y 100 puntos.
-- [ ] Al destruir todas las rocas se pasa de nivel y el HUD muestra el nivel nuevo.
-- [ ] El HUD de la plataforma muestra la puntuación, las vidas y el nivel reales de la partida.
-- [ ] El canvas no dibuja HUD propio ni texto "GAME OVER".
-- [ ] Al perder una vida la nave reaparece parpadeando y es invencible durante ese tiempo.
-- [ ] El power-up 3x aparece al destruir rocas y activa el disparo triple durante 5 s.
-- [ ] Al perder la tercera vida se abre el modal "FIN DEL JUEGO" con la puntuación final.
-- [ ] GUARDAR PUNTUACIÓN guarda la entrada con `game: "asteroides"` vía `saveScore`.
-- [ ] JUGAR DE NUEVO reinicia con puntuación 0, 3 vidas y nivel 1.
-- [ ] El botón PAUSA y las teclas `P` y `Escape` congelan y reanudan la partida.
-- [ ] Cambiar de pestaña pausa la partida, y al volver sigue en pausa.
-- [ ] El botón FIN abre el modal con la puntuación actual.
-- [ ] Escribir las iniciales en el modal no mueve la nave ni dispara.
-- [ ] Las flechas y Espacio no hacen scroll de la página durante la partida.
-- [ ] Tras pulsar SALIR, el loop se detiene y no quedan listeners de teclado del juego (comprobado en DevTools).
-- [ ] El canvas se ve en 4:3 sin deformarse al cambiar el ancho de la ventana.
-- [ ] El juego usa la paleta neón: nave cyan, rocas magenta, disparos amarillos y power-up verde.
-- [ ] `/games/rocas/play` y el resto de juegos siguen con la arena decorativa y la puntuación simulada.
-- [ ] `references/started-games/02-asteroids/` no tiene cambios (`git status`).
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores y genera `/games/asteroides` y `/games/asteroides/play`.
+- [x] ASTEROIDES aparece en primera posición en `/games` y en la home, con la portada `cover-asteroides`.
+- [x] La ficha `/games/asteroides` muestra categoría SHOOTER, récord `0` y partidas `0`.
+- [x] ROCAS sigue en el catálogo con sus datos y portada originales.
+- [x] En `/games/asteroides/play`, `←` y `→` rotan la nave, `↑` propulsa y `Espacio` dispara.
+- [x] Las rocas grandes se parten en medianas y las medianas en pequeñas. Valen 20, 50 y 100 puntos.
+- [x] Al destruir todas las rocas se pasa de nivel y el HUD muestra el nivel nuevo.
+- [x] El HUD de la plataforma muestra la puntuación, las vidas y el nivel reales de la partida.
+- [x] El canvas no dibuja HUD propio ni texto "GAME OVER".
+- [x] Al perder una vida la nave reaparece parpadeando y es invencible durante ese tiempo.
+- [x] El power-up 3x aparece al destruir rocas y activa el disparo triple durante 5 s.
+- [x] Al perder la tercera vida se abre el modal "FIN DEL JUEGO" con la puntuación final.
+- [x] GUARDAR PUNTUACIÓN guarda la entrada con `game: "asteroides"` vía `saveScore`.
+- [x] JUGAR DE NUEVO reinicia con puntuación 0, 3 vidas y nivel 1.
+- [x] El botón PAUSA y las teclas `P` y `Escape` congelan y reanudan la partida.
+- [x] Cambiar de pestaña pausa la partida, y al volver sigue en pausa.
+- [x] El botón FIN abre el modal con la puntuación actual.
+- [x] Escribir las iniciales en el modal no mueve la nave ni dispara.
+- [x] Las flechas y Espacio no hacen scroll de la página durante la partida.
+- [x] Tras pulsar SALIR, el loop se detiene y no quedan listeners de teclado del juego (comprobado en DevTools).
+- [x] El canvas se ve en 4:3 sin deformarse al cambiar el ancho de la ventana.
+- [x] El juego usa la paleta neón: nave cyan, rocas magenta, disparos amarillos y power-up verde.
+- [x] `/games/rocas/play` y el resto de juegos siguen con la arena decorativa y la puntuación simulada.
+- [x] `references/started-games/02-asteroids/` no tiene cambios (`git status`).
 
 ---
 
