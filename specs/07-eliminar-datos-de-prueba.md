@@ -1,6 +1,6 @@
 # SPEC 07 — Eliminar datos de prueba
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 02, SPEC 05, SPEC 06
 > **Fecha:** 2026-12-21
 > **Objetivo:** Dejar en la plataforma solo los juegos jugables y las puntuaciones reales, borrando de Supabase los juegos sin motor y el seed, y sustituyendo los datos inventados de la home por datos reales.
@@ -137,30 +137,30 @@ Antes de escribir código Next-específico, releer en `node_modules/next/dist/do
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores y solo genera `/games/asteroides` y `/games/asteroides/play` como páginas de juego.
-- [ ] La migración `remove_test_data` está versionada en `supabase/migrations/` y registrada en el remoto.
-- [ ] Las migraciones `games_scores` y `seed_games_scores` no tienen cambios (`git status`).
-- [ ] `games` tiene una sola fila: `asteroides`, con `playable = true`.
-- [ ] `scores` no tiene la columna `is_seed`.
-- [ ] `scores` no tiene filas con `name = 'PRUEBA06'`.
-- [ ] La fila de `KATO` con 4280 en `asteroides` sigue en `scores`.
-- [ ] `lib/supabase/database.types.ts` no contiene `is_seed`.
-- [ ] `/games` muestra solo ASTEROIDES. Los filtros de categoría sin juegos muestran el estado vacío actual.
-- [ ] `/games/rocas` y `/games/rocas/play` devuelven 404.
-- [ ] La vista previa de juegos de la home muestra solo ASTEROIDES.
-- [ ] El Salón de la Fama muestra una sola pestaña, ASTEROIDES, con solo puntuaciones reales.
-- [ ] Los récords recientes de la home solo muestran puntuaciones reales.
-- [ ] El bloque "TOP JUGADORES" de la home muestra el top 5 real, con un nombre por fila.
-- [ ] Con `scores` vacía, el bloque muestra `SIN JUGADORES TODAVÍA` (comprobado en el código o con una base local, sin vaciar el remoto).
-- [ ] Guardar una puntuación de ASTEROIDES que entra en el top 5 la muestra en "TOP JUGADORES" sin reiniciar el servidor.
-- [ ] El stat de partidas de la home muestra la suma real de `plays`, con `formatPlays`.
-- [ ] El stat de juegos de la home muestra `1`.
-- [ ] La descripción de "JUEGOS CLÁSICOS" no nombra Bloque Buster, Caída ni Serpentina.
-- [ ] `git grep "TOP_PLAYERS"` no encuentra resultados en el código de la app.
-- [ ] `app/arcade-theme.css` no contiene `.cover-bricks`, `.cover-tetro`, `.cover-snake`, `.cover-glot`, `.cover-invaders`, `.cover-rocas`, `.cover-rana` ni `.cover-duelo`.
-- [ ] ASTEROIDES se sigue jugando y guardando puntuación como en SPEC 06.
-- [ ] `references/` no tiene cambios (`git status`).
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores y solo genera `/games/asteroides` y `/games/asteroides/play` como páginas de juego.
+- [x] La migración `remove_test_data` está versionada en `supabase/migrations/` y registrada en el remoto.
+- [x] Las migraciones `games_scores` y `seed_games_scores` no tienen cambios (`git status`).
+- [x] `games` tiene una sola fila: `asteroides`, con `playable = true`.
+- [x] `scores` no tiene la columna `is_seed`.
+- [x] `scores` no tiene filas con `name = 'PRUEBA06'`.
+- [x] La fila de `KATO` con 4280 en `asteroides` sigue en `scores`.
+- [x] `lib/supabase/database.types.ts` no contiene `is_seed`.
+- [x] `/games` muestra solo ASTEROIDES. Los filtros de categoría sin juegos muestran el estado vacío actual.
+- [x] `/games/rocas` y `/games/rocas/play` devuelven 404.
+- [x] La vista previa de juegos de la home muestra solo ASTEROIDES.
+- [x] El Salón de la Fama muestra una sola pestaña, ASTEROIDES, con solo puntuaciones reales.
+- [x] Los récords recientes de la home solo muestran puntuaciones reales.
+- [x] El bloque "TOP JUGADORES" de la home muestra el top 5 real, con un nombre por fila.
+- [x] Con `scores` vacía, el bloque muestra `SIN JUGADORES TODAVÍA` (comprobado en el código o con una base local, sin vaciar el remoto).
+- [x] Guardar una puntuación de ASTEROIDES que entra en el top 5 la muestra en "TOP JUGADORES" sin reiniciar el servidor.
+- [x] El stat de partidas de la home muestra la suma real de `plays`, con `formatPlays`.
+- [x] El stat de juegos de la home muestra `1`.
+- [x] La descripción de "JUEGOS CLÁSICOS" no nombra Bloque Buster, Caída ni Serpentina.
+- [x] `git grep "TOP_PLAYERS"` no encuentra resultados en el código de la app.
+- [x] `app/arcade-theme.css` no contiene `.cover-bricks`, `.cover-tetro`, `.cover-snake`, `.cover-glot`, `.cover-invaders`, `.cover-rocas`, `.cover-rana` ni `.cover-duelo`.
+- [x] ASTEROIDES se sigue jugando y guardando puntuación como en SPEC 06.
+- [x] `references/` no tiene cambios (`git status`).
 
 ---
 
