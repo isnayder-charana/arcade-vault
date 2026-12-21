@@ -108,7 +108,10 @@ export default async function Home() {
       {/* STATS */}
       <section className="home-stats reveal">
         <div className="stats-inner">
-          {homeStats(games.length).map((st, i) => (
+          {homeStats(
+            games.length,
+            games.reduce((sum, g) => sum + g.plays, 0),
+          ).map((st, i) => (
             <div
               key={st.unit}
               className="stat-block"

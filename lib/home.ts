@@ -1,4 +1,4 @@
-import type { GameColor } from "@/lib/games";
+import { formatPlays, type GameColor } from "@/lib/games";
 
 export type FeatureIconKind = "GAMEPAD" | "FREE" | "TROPHY" | "ROCKET";
 
@@ -24,7 +24,7 @@ export const FEATURES: Feature[] = [
   {
     icon: "GAMEPAD",
     title: "JUEGOS CLÁSICOS",
-    desc: "Bloque Buster, Caída, Serpentina y muchos más. Los mejores arcades de todos los tiempos en un solo lugar.",
+    desc: "Arcades clásicos reinventados con estética neón. Empezamos con Asteroides y vendrán más.",
     color: "cyan",
   },
   {
@@ -47,18 +47,19 @@ export const FEATURES: Feature[] = [
   },
 ];
 
-// El número de juegos sale del catálogo de Supabase (`getGames`).
-export function homeStats(gamesCount: number): HomeStat[] {
+// Juegos y partidas salen del catálogo de Supabase (`getGames`): `totalPlays`
+// es la suma de `plays`, sin consulta nueva.
+export function homeStats(gamesCount: number, totalPlays: number): HomeStat[] {
   return [
     { value: String(gamesCount), unit: "JUEGOS", sub: "Y CONTANDO" },
-    ...HOME_STATS_REST,
+    {
+      value: formatPlays(totalPlays),
+      unit: "PARTIDAS",
+      sub: "GUARDADAS EN EL RANKING",
+    },
+    { value: "GLOBAL", unit: "RANKING", sub: "COMPITE CON EL MUNDO" },
   ];
 }
-
-const HOME_STATS_REST: HomeStat[] = [
-  { value: "MILES", unit: "DE PARTIDAS", sub: "JUGADAS CADA DÍA" },
-  { value: "GLOBAL", unit: "RANKING", sub: "COMPITE CON EL MUNDO" },
-];
 
 export const PRICING_PERKS: string[] = [
   "Acceso a todos los juegos",
