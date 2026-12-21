@@ -103,3 +103,37 @@ export async function getRecentScores(limit = 7): Promise<RecentScore[]> {
     createdAt: row.created_at,
   }));
 }
+
+export interface TopPlayer {
+  rank: number; // 1..5
+  name: string;
+  score: number;
+}
+
+// Top global: mejor marca por nombre entre todos los juegos, empate para la
+// más antigua. La vista ya da la mejor marca por (juego, nombre); aquí se
+// queda la primera aparición de cada nombre.
+export async function getTopPlayers(limit = 5): Promise<TopPlayer[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("scores");
+
+  const { data, error } = await createPublicClient()
+    .from("leaderboard")
+    .select("name, score, created_at")
+    .order("score", { ascending: false })
+    .order("created_at", { ascending: true });
+  if (error) {
+    throw new Error(`No se pudo leer el top de jugadores: ${error.message}`);
+  }
+
+  const seen = new Set<string>();
+  const top: TopPlayer[] = [];
+  for (const row of data) {
+    if (!row.name || seen.has(row.name)) continue;
+    seen.add(row.name);
+    top.push({ rank: top.length + 1, name: row.name, score: row.score ?? 0 });
+    if (top.length === limit) break;
+  }
+  return top;
+}

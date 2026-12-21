@@ -15,12 +15,6 @@ export interface HomeStat {
   sub: string;
 }
 
-export interface TopPlayer {
-  rank: number;
-  player: string;
-  score: number;
-}
-
 export interface FaqItem {
   q: string;
   a: string;
@@ -64,15 +58,6 @@ export function homeStats(gamesCount: number): HomeStat[] {
 const HOME_STATS_REST: HomeStat[] = [
   { value: "MILES", unit: "DE PARTIDAS", sub: "JUGADAS CADA DÍA" },
   { value: "GLOBAL", unit: "RANKING", sub: "COMPITE CON EL MUNDO" },
-];
-
-// Static mock: "TOP JUGADORES · HOY" has no real data yet (out of scope).
-export const TOP_PLAYERS: TopPlayer[] = [
-  { rank: 1, player: "NEONFOX", score: 312840 },
-  { rank: 2, player: "PX_KAI", score: 248110 },
-  { rank: 3, player: "M00NRYU", score: 196720 },
-  { rank: 4, player: "VAULT_07", score: 154300 },
-  { rank: 5, player: "GLITCHA", score: 138900 },
 ];
 
 export const PRICING_PERKS: string[] = [
