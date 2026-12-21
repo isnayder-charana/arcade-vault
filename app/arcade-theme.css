@@ -394,98 +394,6 @@ a { color: inherit; text-decoration: none; }
 /* ===== Cover art generators (pure CSS) ===== */
 .cover-bg { position: absolute; inset: 0; }
 
-.cover-bricks { background:
-  repeating-linear-gradient(90deg, #ff006e 0 32px, #ffae00 32px 64px, #00f5ff 64px 96px, #00ff88 96px 128px) 0 0/100% 32px,
-  #15151f; }
-.cover-bricks::after {
-  content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, transparent 0 32px, rgba(0,0,0,0.4) 32px 33px);
-}
-
-.cover-tetro { background: radial-gradient(circle at 50% 100%, #2a004a, #0a0a18); }
-.cover-tetro::after {
-  content: "";
-  position: absolute;
-  inset: 20% 30% 0 30%;
-  background:
-    linear-gradient(#00f5ff,#00f5ff) 0 0/25% 33%,
-    linear-gradient(#ff006e,#ff006e) 25% 0/25% 33%,
-    linear-gradient(#f5ff00,#f5ff00) 50% 33%/25% 33%,
-    linear-gradient(#00ff88,#00ff88) 25% 66%/25% 33%,
-    linear-gradient(#ff7700,#ff7700) 50% 66%/25% 33%,
-    linear-gradient(#aa00ff,#aa00ff) 75% 33%/25% 33%;
-  background-repeat: no-repeat;
-  filter: drop-shadow(0 0 8px rgba(0,245,255,0.4));
-  image-rendering: pixelated;
-}
-
-.cover-snake { background: linear-gradient(135deg,#003a2a,#0a0a18); }
-.cover-snake::after {
-  content: "";
-  position: absolute; inset: 0;
-  background-image:
-    radial-gradient(circle at 70% 50%, var(--magenta) 0 6px, transparent 7px),
-    linear-gradient(90deg, var(--green) 0 40px, transparent 40px) 20% 50% / 200px 12px no-repeat,
-    linear-gradient(90deg, var(--green) 0 12px, transparent 12px) calc(20% + 40px) calc(50% - 12px)/12px 12px no-repeat,
-    linear-gradient(90deg, var(--green) 0 12px, transparent 12px) calc(20% + 28px) calc(50% - 12px)/12px 12px no-repeat;
-  filter: drop-shadow(0 0 6px rgba(0,255,136,0.6));
-}
-
-.cover-glot { background: radial-gradient(circle at 50% 50%, #1a002a, #0a0a18); }
-.cover-glot::after {
-  content: "";
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 30% 50%, var(--yellow) 0 38px, transparent 39px),
-    radial-gradient(circle at 30% 50%, transparent 0 0, transparent 28px),
-    radial-gradient(circle at 70% 50%, var(--magenta) 0 6px, transparent 7px),
-    radial-gradient(circle at 82% 50%, var(--cyan) 0 6px, transparent 7px);
-  clip-path: polygon(0 0, 30% 0, 30% 50%, 100% 30%, 100% 70%, 30% 50%, 30% 100%, 0 100%);
-  filter: drop-shadow(0 0 8px rgba(245,255,0,0.5));
-}
-.cover-glot::before {
-  content: "•••";
-  position: absolute; left: 55%; top: 47%;
-  color: var(--cyan); letter-spacing: 6px; font-size: 18px;
-  text-shadow: 0 0 6px var(--cyan);
-}
-
-.cover-invaders { background: linear-gradient(180deg,#001a3a,#0a0a18); }
-.cover-invaders::after {
-  content: "";
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 20% 30%, var(--green) 0 5px, transparent 6px),
-    radial-gradient(circle at 40% 30%, var(--green) 0 5px, transparent 6px),
-    radial-gradient(circle at 60% 30%, var(--green) 0 5px, transparent 6px),
-    radial-gradient(circle at 80% 30%, var(--green) 0 5px, transparent 6px),
-    radial-gradient(circle at 20% 50%, var(--magenta) 0 5px, transparent 6px),
-    radial-gradient(circle at 40% 50%, var(--magenta) 0 5px, transparent 6px),
-    radial-gradient(circle at 60% 50%, var(--magenta) 0 5px, transparent 6px),
-    radial-gradient(circle at 80% 50%, var(--magenta) 0 5px, transparent 6px),
-    radial-gradient(circle at 50% 80%, var(--cyan) 0 8px, transparent 9px);
-  filter: drop-shadow(0 0 6px rgba(0,255,136,0.6));
-}
-
-.cover-rocas { background: radial-gradient(circle at 50% 50%, #0a0a30, #000); }
-.cover-rocas::after {
-  content: "";
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 22% 30%, #888 0 18px, transparent 19px),
-    radial-gradient(circle at 75% 60%, #aaa 0 26px, transparent 27px),
-    radial-gradient(circle at 50% 80%, #777 0 14px, transparent 15px),
-    radial-gradient(circle at 88% 22%, var(--cyan) 0 2px, transparent 3px),
-    radial-gradient(circle at 12% 70%, var(--cyan) 0 2px, transparent 3px),
-    radial-gradient(circle at 60% 20%, var(--cyan) 0 2px, transparent 3px);
-}
-.cover-rocas::before {
-  content: "▲";
-  position: absolute; left: 48%; top: 44%;
-  color: var(--yellow); font-size: 22px;
-  text-shadow: 0 0 8px var(--yellow);
-}
-
 /* Vector line art, like the in-game canvas: ship firing a triple fan into a splitting rock. */
 .cover-asteroides {
   background:
@@ -502,28 +410,6 @@ a { color: inherit; text-decoration: none; }
   inset: 0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3Cfilter id='g' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.2' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%23fff' opacity='0.45'%3E%3Ccircle cx='28' cy='120' r='1'/%3E%3Ccircle cx='150' cy='40' r='1'/%3E%3Ccircle cx='215' cy='20' r='0.8'/%3E%3Ccircle cx='385' cy='160' r='1'/%3E%3Ccircle cx='60' cy='270' r='0.8'/%3E%3Ccircle cx='250' cy='285' r='1'/%3E%3Ccircle cx='375' cy='25' r='0.8'/%3E%3C/g%3E%3Cg filter='url(%23g)' fill='none' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg stroke='%23ff006e'%3E%3Cpolygon points='270,70 295,45 330,50 355,75 350,110 325,130 290,125 268,100'/%3E%3Cpolygon points='236,132 248,122 263,128 266,145 252,156 238,150'/%3E%3Cpolygon points='305,220 320,200 345,205 358,228 345,252 318,250'/%3E%3Cpolygon points='60,55 70,45 82,52 80,66 66,70'/%3E%3C/g%3E%3Cg transform='translate(120 200) rotate(-31.5)'%3E%3Cpolygon stroke='%2300f5ff' points='27,0 -18,-16 -11,0 -18,16'/%3E%3Cpolyline stroke='%23f5ff00' points='-14,-6 -27,0 -14,6'/%3E%3C/g%3E%3Cg stroke='%23f5ff00' stroke-width='3'%3E%3Cline x1='180' y1='163' x2='192' y2='156'/%3E%3Cline x1='195' y1='171' x2='209' y2='166'/%3E%3Cline x1='180' y1='147' x2='190' y2='138'/%3E%3C/g%3E%3Ccircle cx='210' cy='250' r='9' stroke='%2300ff88'/%3E%3C/g%3E%3Cg filter='url(%23g)'%3E%3Ccircle cx='262' cy='112' r='1.8' fill='%23f5ff00'/%3E%3Ccircle cx='254' cy='100' r='1.5' fill='%23f5ff00'/%3E%3Ccircle cx='273' cy='121' r='1.5' fill='%23ff006e'/%3E%3Ccircle cx='247' cy='112' r='1.5' fill='%23ff006e'/%3E%3Ccircle cx='206' cy='250' r='1.6' fill='%2300ff88'/%3E%3Ccircle cx='210' cy='250' r='1.6' fill='%2300ff88'/%3E%3Ccircle cx='214' cy='250' r='1.6' fill='%2300ff88'/%3E%3C/g%3E%3C/svg%3E")
     center / cover no-repeat;
-}
-
-.cover-rana { background: linear-gradient(180deg,#001f2a,#0a0a18); }
-.cover-rana::after {
-  content: "";
-  position: absolute; inset: 0;
-  background:
-    repeating-linear-gradient(0deg, rgba(0,245,255,0.18) 0 20px, transparent 20px 40px),
-    radial-gradient(circle at 50% 55%, var(--green) 0 14px, transparent 15px);
-  filter: drop-shadow(0 0 8px rgba(0,255,136,0.5));
-}
-
-.cover-duelo { background: #0a0a18; }
-.cover-duelo::after {
-  content: "";
-  position: absolute; inset: 0;
-  background:
-    repeating-linear-gradient(0deg, var(--ink) 0 10px, transparent 10px 20px) 50% 0/2px 100% no-repeat,
-    linear-gradient(var(--cyan), var(--cyan)) 6% 35%/6px 30% no-repeat,
-    linear-gradient(var(--magenta), var(--magenta)) 88% 35%/6px 30% no-repeat,
-    radial-gradient(circle at 60% 60%, var(--yellow) 0 5px, transparent 6px);
-  filter: drop-shadow(0 0 6px rgba(0,245,255,0.4));
 }
 
 /* ===== detail screen ===== */

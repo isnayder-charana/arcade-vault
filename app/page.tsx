@@ -6,14 +6,12 @@ import { MiniCard } from "@/components/mini-card";
 import { RevealObserver } from "@/components/reveal-observer";
 import { RelativeTime } from "@/components/relative-time";
 import { getGames } from "@/lib/games";
-import { formatScoreDate, getRecentScores } from "@/lib/leaderboard";
 import {
-  FAQ,
-  FEATURES,
-  homeStats,
-  PRICING_PERKS,
-  TOP_PLAYERS,
-} from "@/lib/home";
+  formatScoreDate,
+  getRecentScores,
+  getTopPlayers,
+} from "@/lib/leaderboard";
+import { FAQ, FEATURES, homeStats, PRICING_PERKS } from "@/lib/home";
 
 export const metadata: Metadata = {
   title: "Inicio · Arcade Vault",
@@ -26,7 +24,11 @@ function topRowClass(index: number) {
 }
 
 export default async function Home() {
-  const [games, recent] = await Promise.all([getGames(), getRecentScores()]);
+  const [games, recent, topPlayers] = await Promise.all([
+    getGames(),
+    getRecentScores(),
+    getTopPlayers(),
+  ]);
 
   return (
     <div className="home fade-in">
@@ -106,7 +108,10 @@ export default async function Home() {
       {/* STATS */}
       <section className="home-stats reveal">
         <div className="stats-inner">
-          {homeStats(games.length).map((st, i) => (
+          {homeStats(
+            games.length,
+            games.reduce((sum, g) => sum + g.plays, 0),
+          ).map((st, i) => (
             <div
               key={st.unit}
               className="stat-block"
@@ -160,15 +165,16 @@ export default async function Home() {
 
           <div className="activity-card">
             <div className="ac-head">
-              <div className="ac-title pixel neon-magenta">
-                ▸ TOP JUGADORES · HOY
-              </div>
+              <div className="ac-title pixel neon-magenta">▸ TOP JUGADORES</div>
               <Link href="/salon-de-la-fama" className="lb-link">
                 VER SALÓN →
               </Link>
             </div>
             <div className="top-list">
-              {TOP_PLAYERS.map((r, i) => (
+              {topPlayers.length === 0 && (
+                <div className="tick-empty">SIN JUGADORES TODAVÍA</div>
+              )}
+              {topPlayers.map((r, i) => (
                 <div key={r.rank} className={topRowClass(i)}>
                   <span className="tp-rk">
                     #{String(r.rank).padStart(2, "0")}
@@ -179,7 +185,7 @@ export default async function Home() {
                       style={{ width: `${100 - i * 16}%` }}
                     ></span>
                   </span>
-                  <span className="tp-p">{r.player}</span>
+                  <span className="tp-p">{r.name}</span>
                   <span className="tp-s">
                     {r.score.toLocaleString("es-ES")}
                   </span>

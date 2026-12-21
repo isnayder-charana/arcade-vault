@@ -62,7 +62,6 @@ export type Database = {
           created_at: string
           game_id: string
           id: number
-          is_seed: boolean
           name: string
           score: number
         }
@@ -71,7 +70,6 @@ export type Database = {
           created_at?: string
           game_id: string
           id?: never
-          is_seed?: boolean
           name: string
           score: number
         }
@@ -79,7 +77,6 @@ export type Database = {
           created_at?: string
           game_id?: string
           id?: never
-          is_seed?: boolean
           name?: string
           score?: number
         }
