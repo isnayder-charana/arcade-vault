@@ -1,7 +1,8 @@
+// Cada envío es una foto completa: el HUD oculta la casilla del campo que falta.
 export interface EngineStats {
   score: number;
-  lives: number;
-  level: number;
+  lives?: number;
+  level?: number;
 }
 
 export interface EngineCallbacks {
