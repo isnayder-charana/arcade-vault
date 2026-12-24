@@ -1,6 +1,6 @@
 # SPEC 09 — Juego CAÍDA
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 05, SPEC 06, SPEC 07, SPEC 08
 > **Fecha:** 2026-12-24
 > **Objetivo:** Añadir CAÍDA como juego jugable del catálogo en `/games/caida/play`, portando `references/started-games/03-tetris/`, con sus puntuaciones en el leaderboard real.
@@ -140,52 +140,52 @@ Los pasos 4 y 5 van en el mismo despliegue. Entre ambos, CAÍDA tendría `playab
 
 **Plataforma y catálogo**
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores y genera `/games/caida` y `/games/caida/play`.
-- [ ] La migración `add_game_caida` está versionada en `supabase/migrations/` y registrada en el remoto.
-- [ ] Ninguna migración anterior tiene cambios (`git status`).
-- [ ] `games` tiene la fila `caida` con `playable = true` y `max_score = 10000000`.
-- [ ] `/games` muestra CAÍDA en la posición 2 con la portada `cover-caida`, y el filtro PUZZLE la muestra.
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores y genera `/games/caida` y `/games/caida/play`.
+- [x] La migración `add_game_caida` está versionada en `supabase/migrations/` y registrada en el remoto.
+- [x] Ninguna migración anterior tiene cambios (`git status`).
+- [x] `games` tiene la fila `caida` con `playable = true` y `max_score = 10000000`.
+- [x] `/games` muestra CAÍDA en la posición 2 con la portada `cover-caida`, y el filtro PUZZLE la muestra.
 
 **Mecánica**
 
-- [ ] `←` y `→` mueven la pieza, y `↑` y `X` la rotan en sentido horario.
-- [ ] Mantener `←`, `→` o `↓` repite el movimiento.
-- [ ] Mantener `Espacio` suelta una sola pieza. Mantener `↑` o `X` rota una sola vez.
-- [ ] Una pieza pegada a la pared rota si cabe al desplazarse 1 o 2 columnas.
-- [ ] `↓` suma 1 punto por fila bajada, y `Espacio` suma 2 puntos por fila recorrida.
-- [ ] En el nivel 1, limpiar 1, 2, 3 o 4 líneas a la vez suma 100, 300, 500 u 800 puntos.
-- [ ] Al llegar a 10 líneas el HUD muestra el nivel `02` y las piezas caen más rápido.
-- [ ] La pieza fantasma marca la fila donde aterriza la pieza actual.
-- [ ] La pieza dibujada en `SIGUIENTE` es la que aparece a continuación.
-- [ ] Solo existen las 7 piezas del modelo de datos, cada una con su color (revisión de código).
+- [x] `←` y `→` mueven la pieza, y `↑` y `X` la rotan en sentido horario.
+- [x] Mantener `←`, `→` o `↓` repite el movimiento.
+- [x] Mantener `Espacio` suelta una sola pieza. Mantener `↑` o `X` rota una sola vez.
+- [x] Una pieza pegada a la pared rota si cabe al desplazarse 1 o 2 columnas.
+- [x] `↓` suma 1 punto por fila bajada, y `Espacio` suma 2 puntos por fila recorrida.
+- [x] En el nivel 1, limpiar 1, 2, 3 o 4 líneas a la vez suma 100, 300, 500 u 800 puntos.
+- [x] Al llegar a 10 líneas el HUD muestra el nivel `02` y las piezas caen más rápido.
+- [x] La pieza fantasma marca la fila donde aterriza la pieza actual.
+- [x] La pieza dibujada en `SIGUIENTE` es la que aparece a continuación.
+- [x] Solo existen las 7 piezas del modelo de datos, cada una con su color (revisión de código).
 
 **HUD y fin de partida**
 
-- [ ] Al empezar, el HUD muestra puntuación `0` y nivel `01`.
-- [ ] El HUD de CAÍDA no muestra la casilla "Vidas" en ningún momento: al cargar, al jugar, al terminar ni al reiniciar.
-- [ ] El canvas no dibuja puntuación, nivel, líneas ni texto de fin de partida.
-- [ ] Cuando una pieza nueva no cabe se abre "FIN DEL JUEGO", con la misma puntuación que el HUD.
-- [ ] GUARDAR PUNTUACIÓN guarda la fila con `game_id = 'caida'`, y aparece en el Salón de la Fama, los récords recientes y la ficha sin reiniciar el servidor.
-- [ ] Llamar a `saveScoreAction` con `gameId: "caida"` y `score: 10000001` devuelve `PUNTUACIÓN NO VÁLIDA` y no inserta nada.
-- [ ] JUGAR DE NUEVO reinicia con el tablero vacío, puntuación `0` y nivel `01`.
+- [x] Al empezar, el HUD muestra puntuación `0` y nivel `01`.
+- [x] El HUD de CAÍDA no muestra la casilla "Vidas" en ningún momento: al cargar, al jugar, al terminar ni al reiniciar.
+- [x] El canvas no dibuja puntuación, nivel, líneas ni texto de fin de partida.
+- [x] Cuando una pieza nueva no cabe se abre "FIN DEL JUEGO", con la misma puntuación que el HUD.
+- [x] GUARDAR PUNTUACIÓN guarda la fila con `game_id = 'caida'`, y aparece en el Salón de la Fama, los récords recientes y la ficha sin reiniciar el servidor.
+- [x] Llamar a `saveScoreAction` con `gameId: "caida"` y `score: 10000001` devuelve `PUNTUACIÓN NO VÁLIDA` y no inserta nada.
+- [x] JUGAR DE NUEVO reinicia con el tablero vacío, puntuación `0` y nivel `01`.
 
 **Pausa, teclado y ciclo de vida**
 
-- [ ] El botón PAUSA y las teclas `P` y `Escape` congelan y reanudan la partida.
-- [ ] Con la partida en pausa, las teclas del juego no mueven la pieza ni suman puntos.
-- [ ] Cambiar de pestaña pausa la partida, y al volver sigue en pausa.
-- [ ] El botón FIN abre el modal con la puntuación actual.
-- [ ] Escribir las iniciales en el modal, incluida la `X`, no afecta al juego.
-- [ ] Las flechas y `Espacio` no hacen scroll de la página durante la partida.
-- [ ] Tras pulsar SALIR, el loop se detiene y no quedan listeners del juego (DevTools).
-- [ ] El canvas se ve en 4:3 sin deformarse al cambiar el ancho de la ventana.
+- [x] El botón PAUSA y las teclas `P` y `Escape` congelan y reanudan la partida.
+- [x] Con la partida en pausa, las teclas del juego no mueven la pieza ni suman puntos.
+- [x] Cambiar de pestaña pausa la partida, y al volver sigue en pausa.
+- [x] El botón FIN abre el modal con la puntuación actual.
+- [x] Escribir las iniciales en el modal, incluida la `X`, no afecta al juego.
+- [x] Las flechas y `Espacio` no hacen scroll de la página durante la partida.
+- [x] Tras pulsar SALIR, el loop se detiene y no quedan listeners del juego (DevTools).
+- [x] El canvas se ve en 4:3 sin deformarse al cambiar el ancho de la ventana.
 
 **Sin efectos en el resto**
 
-- [ ] ASTEROIDES se juega igual y su HUD sigue mostrando "Vidas" y "Nivel".
-- [ ] `lib/engines/types.ts`, `lib/engines/asteroides/`, `components/game-player.tsx` y `components/game-canvas.tsx` no tienen cambios (`git status`).
-- [ ] `references/` no tiene cambios (`git status`).
+- [x] ASTEROIDES se juega igual y su HUD sigue mostrando "Vidas" y "Nivel".
+- [x] `lib/engines/types.ts`, `lib/engines/asteroides/`, `components/game-player.tsx` y `components/game-canvas.tsx` no tienen cambios (`git status`).
+- [x] `references/` no tiene cambios (`git status`).
 
 ---
 
