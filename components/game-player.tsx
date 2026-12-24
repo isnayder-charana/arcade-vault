@@ -19,8 +19,8 @@ import type { Game } from "@/lib/games";
 
 interface PlayState {
   score: number;
-  lives: number;
-  level: number;
+  lives?: number; // undefined: the HUD does not render the stat
+  level?: number;
   paused: boolean;
   over: boolean;
   saved: boolean;
@@ -35,18 +35,22 @@ type PlayAction =
   | { type: "end" }
   | { type: "saved" }
   | { type: "saveFailed"; error: string }
-  | { type: "restart" };
+  | { type: "restart"; hasEngine: boolean };
 
-const INITIAL: PlayState = {
-  score: 0,
-  lives: 3,
-  level: 1,
-  paused: false,
-  over: false,
-  saved: false,
-  saveError: null,
-  run: 0,
-};
+// With a real engine, lives and level stay undefined until its first onStats.
+// The decorative arena simulates them.
+function initialState(hasEngine: boolean): PlayState {
+  return {
+    score: 0,
+    lives: hasEngine ? undefined : 3,
+    level: hasEngine ? undefined : 1,
+    paused: false,
+    over: false,
+    saved: false,
+    saveError: null,
+    run: 0,
+  };
+}
 
 function reducer(state: PlayState, action: PlayAction): PlayState {
   switch (action.type) {
@@ -54,11 +58,19 @@ function reducer(state: PlayState, action: PlayAction): PlayState {
       // Simulated scoring from the template: level goes up near every 2500 points.
       const score = state.score + action.points;
       const level =
-        score > 0 && score % 2500 < 100 ? state.level + 1 : state.level;
+        state.level !== undefined && score > 0 && score % 2500 < 100
+          ? state.level + 1
+          : state.level;
       return { ...state, score, level };
     }
     case "stats":
-      return { ...state, ...action.stats };
+      // Full snapshot: a field the engine omits is cleared, not kept.
+      return {
+        ...state,
+        score: action.stats.score,
+        lives: action.stats.lives,
+        level: action.stats.level,
+      };
     case "togglePause":
       return { ...state, paused: !state.paused };
     case "end":
@@ -68,18 +80,19 @@ function reducer(state: PlayState, action: PlayAction): PlayState {
     case "saveFailed":
       return { ...state, saveError: action.error };
     case "restart":
-      return { ...INITIAL, run: state.run + 1 };
+      return { ...initialState(action.hasEngine), run: state.run + 1 };
   }
 }
 
 export function GamePlayer({ game }: { game: Game }) {
   const { user } = useSession();
-  const [state, dispatch] = useReducer(reducer, INITIAL);
+  // Real engine for this game, if registered. Otherwise the decorative arena.
+  const createEngine = ENGINES[game.id];
+  const hasEngine = Boolean(createEngine);
+  const [state, dispatch] = useReducer(reducer, hasEngine, initialState);
   const [name, setName] = useState(user ? user.name : "INVITADO");
   const { score, lives, level, paused, over, saved, saveError, run } = state;
   const [saving, startSaving] = useTransition();
-  // Real engine for this game, if registered. Otherwise the decorative arena.
-  const createEngine = ENGINES[game.id];
   const engineRef = useRef<GameEngine | null>(null);
 
   // Random points are generated only on the client, inside the interval.
@@ -99,7 +112,7 @@ export function GamePlayer({ game }: { game: Game }) {
   // match state is reset too and coming back starts a fresh game.
   useLayoutEffect(() => {
     if (!createEngine) return;
-    return () => dispatch({ type: "restart" });
+    return () => dispatch({ type: "restart", hasEngine: true });
   }, [createEngine]);
 
   // With a real engine the HUD buttons drop focus after a click: the engine
@@ -150,14 +163,18 @@ export function GamePlayer({ game }: { game: Game }) {
             <div className="l">Puntuación</div>
             <div className="v">{score.toLocaleString("es-ES")}</div>
           </div>
-          <div className="hud-stat lives">
-            <div className="l">Vidas</div>
-            <div className="v">{"♥ ".repeat(lives).trim() || "—"}</div>
-          </div>
-          <div className="hud-stat level">
-            <div className="l">Nivel</div>
-            <div className="v">{String(level).padStart(2, "0")}</div>
-          </div>
+          {lives !== undefined && (
+            <div className="hud-stat lives">
+              <div className="l">Vidas</div>
+              <div className="v">{"♥ ".repeat(lives).trim() || "—"}</div>
+            </div>
+          )}
+          {level !== undefined && (
+            <div className="hud-stat level">
+              <div className="l">Nivel</div>
+              <div className="v">{String(level).padStart(2, "0")}</div>
+            </div>
+          )}
         </div>
         <div className="hud-actions">
           <button type="button" className="btn yellow" onClick={togglePause}>
@@ -269,7 +286,7 @@ export function GamePlayer({ game }: { game: Game }) {
               <button
                 type="button"
                 className="btn"
-                onClick={() => dispatch({ type: "restart" })}
+                onClick={() => dispatch({ type: "restart", hasEngine })}
               >
                 JUGAR DE NUEVO
               </button>
