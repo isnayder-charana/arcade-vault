@@ -1,6 +1,6 @@
 # SPEC 08 — Motor genérico
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 05
 > **Fecha:** 2026-12-24
 > **Objetivo:** Permitir motores de juego sin vidas o sin niveles, haciendo opcionales `lives` y `level` en `EngineStats` y ocultando en el HUD de `GamePlayer` la casilla que el motor no envía.
@@ -95,20 +95,20 @@ Convenciones:
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores.
-- [ ] En `EngineStats`, `lives` y `level` son opcionales y `score` es obligatorio.
-- [ ] El HTML que envía el servidor para `/games/asteroides/play` no contiene las casillas "Vidas" ni "Nivel".
-- [ ] Al cargar `/games/asteroides/play`, el HUD muestra Jugador, Puntuación, Vidas (3 corazones) y Nivel (`01`).
-- [ ] Al perder una vida en ASTEROIDES, el HUD muestra un corazón menos.
-- [ ] Al perder la última vida, la casilla "Vidas" sigue visible con `—`.
-- [ ] Al pasar de nivel en ASTEROIDES, el HUD muestra el nivel nuevo.
-- [ ] JUGAR DE NUEVO deja el HUD en puntuación 0, 3 vidas y nivel `01`.
-- [ ] Salir de la partida y volver a entrar deja el HUD en puntuación 0, 3 vidas y nivel `01`.
-- [ ] La acción `stats` del reducer asigna `lives` y `level` sin conservar el valor anterior (revisión de código).
-- [ ] Las casillas "Vidas" y "Nivel" se condicionan con `!== undefined`, no por valor verdadero (revisión de código).
-- [ ] Sin motor, `initialState` devuelve 3 vidas y nivel 1, y la acción `tick` sigue subiendo el nivel (revisión de código).
-- [ ] `lib/engines/asteroides/`, `lib/engines/index.ts`, `components/game-canvas.tsx` y `app/arcade-theme.css` no tienen cambios (`git status`).
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores.
+- [x] En `EngineStats`, `lives` y `level` son opcionales y `score` es obligatorio.
+- [x] El HTML que envía el servidor para `/games/asteroides/play` no contiene las casillas "Vidas" ni "Nivel".
+- [x] Al cargar `/games/asteroides/play`, el HUD muestra Jugador, Puntuación, Vidas (3 corazones) y Nivel (`01`).
+- [x] Al perder una vida en ASTEROIDES, el HUD muestra un corazón menos.
+- [x] Al perder la última vida, la casilla "Vidas" sigue visible con `—`.
+- [x] Al pasar de nivel en ASTEROIDES, el HUD muestra el nivel nuevo.
+- [x] JUGAR DE NUEVO deja el HUD en puntuación 0, 3 vidas y nivel `01`.
+- [x] Salir de la partida y volver a entrar deja el HUD en puntuación 0, 3 vidas y nivel `01`.
+- [x] La acción `stats` del reducer asigna `lives` y `level` sin conservar el valor anterior (revisión de código).
+- [x] Las casillas "Vidas" y "Nivel" se condicionan con `!== undefined`, no por valor verdadero (revisión de código).
+- [x] Sin motor, `initialState` devuelve 3 vidas y nivel 1, y la acción `tick` sigue subiendo el nivel (revisión de código).
+- [x] `lib/engines/asteroides/`, `lib/engines/index.ts`, `components/game-canvas.tsx` y `app/arcade-theme.css` no tienen cambios (`git status`).
 
 ---
 
