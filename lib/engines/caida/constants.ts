@@ -60,6 +60,11 @@ export const PIECES: Record<PieceType, Shape> = {
   ],
 };
 
+// Next piece preview, centered in the space to the right of the board.
+export const NEXT_X = 675;
+export const NEXT_Y = 120;
+export const NEXT_LABEL_Y = 48;
+
 // Column offsets tried, in order, when a rotation does not fit.
 export const KICKS = [0, -1, 1, -2, 2] as const;
 
@@ -80,6 +85,10 @@ export const dropInterval = (level: number) =>
 // which exist only in this engine.
 export const PALETTE = {
   background: "#000",
+  grid: "rgba(0, 245, 255, 0.08)",
+  frame: "#ff006e",
+  label: "#8a8fb5",
+  highlight: "rgba(255, 255, 255, 0.12)",
   pieces: {
     1: "#ff006e", // I - magenta
     2: "#00f5ff", // O - cyan
