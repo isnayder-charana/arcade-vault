@@ -412,6 +412,24 @@ a { color: inherit; text-decoration: none; }
     center / cover no-repeat;
 }
 
+/* Neon line pieces, one move before a four-line clear: the bar drops into the only gap. */
+.cover-caida {
+  background:
+    radial-gradient(
+      circle at 57% 45%,
+      rgba(255, 0, 110, 0.28),
+      transparent 60%
+    ),
+    #000;
+}
+.cover-caida::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3Cfilter id='g' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.2' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff006e' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ff006e' stop-opacity='0.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='217.5' y='-40' width='25' height='88' fill='url(%23t)'/%3E%3Cg filter='url(%23g)' fill='none' stroke-width='2.2' stroke-linejoin='round'%3E%3Cg stroke='%2300f5ff' opacity='0.7'%3E%3Cpolygon points='62.5,182.5 62.5,237.5 7.5,237.5 7.5,182.5'/%3E%3C/g%3E%3Cg stroke='%23a64dff' opacity='0.7'%3E%3Cpolygon points='97.5,237.5 97.5,207.5 67.5,207.5 67.5,182.5 122.5,182.5 122.5,212.5 152.5,212.5 152.5,237.5'/%3E%3C/g%3E%3Cg stroke='%2300ff88' opacity='0.7'%3E%3Cpolygon points='212.5,237.5 187.5,237.5 187.5,207.5 127.5,207.5 127.5,182.5 212.5,182.5'/%3E%3Cpolygon points='92.5,272.5 92.5,297.5 7.5,297.5 7.5,242.5 32.5,242.5 32.5,272.5'/%3E%3C/g%3E%3Cg stroke='%23f5ff00' opacity='0.7'%3E%3Cpolygon points='272.5,237.5 272.5,267.5 247.5,267.5 247.5,182.5 272.5,182.5 272.5,212.5 302.5,212.5 302.5,237.5'/%3E%3Cpolygon points='92.5,242.5 122.5,242.5 122.5,267.5 37.5,267.5 37.5,242.5 67.5,242.5 67.5,212.5 92.5,212.5'/%3E%3Cpolygon points='182.5,242.5 212.5,242.5 212.5,267.5 127.5,267.5 127.5,242.5 157.5,242.5 157.5,212.5 182.5,212.5'/%3E%3Cpolygon points='332.5,242.5 362.5,242.5 362.5,267.5 277.5,267.5 277.5,242.5 307.5,242.5 307.5,212.5 332.5,212.5'/%3E%3C/g%3E%3Cg stroke='%23ff006e'%3E%3Cpolygon points='392.5,182.5 392.5,207.5 277.5,207.5 277.5,182.5'/%3E%3Cpolygon points='212.5,272.5 212.5,297.5 97.5,297.5 97.5,272.5'/%3E%3Cpolygon points='247.5,272.5 362.5,272.5 362.5,297.5 247.5,297.5'/%3E%3C/g%3E%3Cg stroke='%232e7bff' opacity='0.7'%3E%3Cpolygon points='337.5,212.5 392.5,212.5 392.5,297.5 367.5,297.5 367.5,237.5 337.5,237.5'/%3E%3Cpolygon points='92.5,177.5 7.5,177.5 7.5,152.5 67.5,152.5 67.5,122.5 92.5,122.5'/%3E%3C/g%3E%3Crect x='217.5' y='182.5' width='25' height='115' stroke='%23ff006e' stroke-dasharray='5 6' opacity='0.6'/%3E%3Cg stroke='%23ff006e'%3E%3Crect x='217.5' y='47.5' width='25' height='115' fill='%23ff006e' fill-opacity='0.35' stroke-width='3'/%3E%3Cpath d='M218 76h24M218 105h24M218 134h24' stroke-width='1.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+    center / cover no-repeat;
+}
+
 /* ===== detail screen ===== */
 .av-detail {
   display: grid;
