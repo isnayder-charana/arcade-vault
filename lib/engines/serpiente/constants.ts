@@ -13,9 +13,9 @@ export const START_HEAD = { col: 9, row: 7 } as const; // body to the left
 export const MAX_QUEUED_TURNS = 2;
 
 // Speed
-export const BASE_SPEED = 8; // cells/s at level 1
+export const BASE_SPEED = 6; // cells/s at level 1
 export const SPEED_STEP = 0.5; // cells/s per level
-export const MAX_SPEED = 16; // cells/s, reached at level 17
+export const MAX_SPEED = 16; // cells/s, reached at level 21
 export const MAX_DT = 0.05; // s
 
 // Fruits. Only normal fruits count for the level and for the next bonus.

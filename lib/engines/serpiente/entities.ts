@@ -65,6 +65,8 @@ export class Snake {
   }));
   direction: Direction = "right";
   started = false; // still until the first valid direction
+  // Cell the tail left in the last step, or null if it stayed. Visual only.
+  trail: Cell | null = null;
   private turns: Direction[] = [];
 
   get head(): Cell {
@@ -108,7 +110,7 @@ export class Snake {
 
   advance(next: Cell, grow: boolean) {
     this.cells.unshift(next);
-    if (!grow) this.cells.pop();
+    this.trail = grow ? null : (this.cells.pop() ?? null);
   }
 }
 

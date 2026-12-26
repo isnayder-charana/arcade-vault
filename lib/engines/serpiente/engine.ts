@@ -182,7 +182,8 @@ export const createSerpienteEngine: CreateEngine = (canvas, callbacks) => {
   let score = 0;
   let level = 1;
   let state: State = "playing";
-  let stepClock = 0; // s since the last step
+  let stepClock = 1 / speedFor(1); // s since the last step; full = step at once
+  let eaten: Fruit | Bonus | null = null; // in the last step. Visual only
 
   let paused = false;
   let destroyed = false;
@@ -231,6 +232,7 @@ export const createSerpienteEngine: CreateEngine = (canvas, callbacks) => {
   }
 
   function step() {
+    eaten = null;
     const next = snake.aim();
     if (snake.crashesAt(next)) {
       state = "gameover"; // the head never enters that cell
@@ -240,8 +242,10 @@ export const createSerpienteEngine: CreateEngine = (canvas, callbacks) => {
     const eatsFruit = fruit !== null && sameCell(next, fruit.cell);
     snake.advance(next, eatsFruit);
     if (eatsFruit) {
+      eaten = fruit;
       eatFruit();
     } else if (bonus && sameCell(next, bonus.cell)) {
+      eaten = bonus;
       score += bonus.points;
       bonus = null;
     }
@@ -298,6 +302,18 @@ export const createSerpienteEngine: CreateEngine = (canvas, callbacks) => {
   // ── Draw (no HUD and no GAME OVER: the platform shows them) ───────────────
   const center = (index: number) => (index + 0.5) * CELL;
 
+  // How far the snake has slid into its current cells, from 0 to 1. The rules
+  // work by cells: this only smooths the drawing. It is 1 just before a step,
+  // so the head turns and crashes at the center of a cell.
+  const slide = () =>
+    state === "gameover" ? 1 : Math.min(1, stepClock * speedFor(level));
+
+  // t = 0 at a, 1 at b. The result can be between two cells.
+  const between = (a: Cell, b: Cell, t: number): Cell => ({
+    col: a.col + (b.col - a.col) * t,
+    row: a.row + (b.row - a.row) * t,
+  });
+
   function setNeon(color: string) {
     ctx.fillStyle = color;
     ctx.strokeStyle = color;
@@ -325,39 +341,56 @@ export const createSerpienteEngine: CreateEngine = (canvas, callbacks) => {
   }
 
   // One stroke for the whole body: a glow per segment would be too slow.
-  function drawBody() {
+  function drawBody(head: Cell, t: number) {
+    const { cells, trail } = snake;
+    // Cells the body goes through. The last one is where the tail comes from.
+    const nodes = trail ? [...cells, trail] : cells;
+    const last = nodes.length - 1;
+    const tail = trail ? between(trail, nodes[last - 1], t) : nodes[last];
+
     ctx.save();
     setNeon(PALETTE.snake);
     ctx.lineWidth = BODY_W;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.beginPath();
-    snake.cells.forEach((c) => ctx.lineTo(center(c.col), center(c.row)));
+    for (const c of [head, ...cells.slice(1), tail]) {
+      ctx.lineTo(center(c.col), center(c.row));
+    }
     ctx.stroke();
 
-    // Thin cuts between cells split the stroke into segments.
+    // Thin cuts, one cell apart, split the stroke into segments. They slide
+    // with the body and rotate little by little around the corners.
     startCarving(ctx);
     ctx.lineWidth = 2;
     ctx.lineCap = "butt";
     ctx.beginPath();
-    for (let i = 1; i < snake.cells.length; i++) {
-      const a = snake.cells[i - 1];
-      const b = snake.cells[i];
-      const x = (center(a.col) + center(b.col)) / 2;
-      const y = (center(a.row) + center(b.row)) / 2;
-      // Perpendicular to the line between both cells.
-      const dx = (Math.abs(a.row - b.row) * BODY_W) / 2;
-      const dy = (Math.abs(a.col - b.col) * BODY_W) / 2;
-      ctx.moveTo(x - dx, y - dy);
-      ctx.lineTo(x + dx, y + dy);
+    const end = last - (trail ? t : 0);
+    for (let d = 1.5 - t; d < end; d++) {
+      const index = Math.floor(d);
+      const at = between(nodes[index], nodes[index + 1], d - index);
+      const near = Math.round(d); // never 0: d is at least 0.5
+      const before = nodes[near - 1];
+      const node = nodes[near];
+      const after = nodes[near + 1] ?? between(before, node, 2);
+      const blend = d - near + 0.5;
+      const dx =
+        (node.col - before.col) * (1 - blend) + (after.col - node.col) * blend;
+      const dy =
+        (node.row - before.row) * (1 - blend) + (after.row - node.row) * blend;
+      const half = BODY_W / 2 / Math.hypot(dx, dy);
+      const x = center(at.col);
+      const y = center(at.row);
+      ctx.moveTo(x - dy * half, y + dx * half);
+      ctx.lineTo(x + dy * half, y - dx * half);
     }
     ctx.stroke();
     ctx.restore();
   }
 
-  function drawHead() {
+  function drawHead(head: Cell) {
     const { col: dx, row: dy } = VECTORS[snake.direction];
-    drawAt(snake.head, PALETTE.snake, () => {
+    drawAt(head, PALETTE.snake, () => {
       ctx.beginPath();
       ctx.roundRect(-HEAD_SIZE / 2, -HEAD_SIZE / 2, HEAD_SIZE, HEAD_SIZE, 10);
       ctx.fill();
@@ -369,8 +402,16 @@ export const createSerpienteEngine: CreateEngine = (canvas, callbacks) => {
     });
   }
 
-  function drawBonus({ cell, life }: Bonus) {
-    drawAt(cell, PALETTE.bonus, () => drawPineapple(ctx));
+  function drawFood(food: Fruit | Bonus) {
+    if (food instanceof Bonus) {
+      drawAt(food.cell, PALETTE.bonus, () => drawPineapple(ctx));
+    } else {
+      const { cell, kind } = food;
+      drawAt(cell, PALETTE.fruits[kind], () => FRUIT_SHAPES[kind](ctx));
+    }
+  }
+
+  function drawBonusRing({ cell, life }: Bonus) {
     drawAt(cell, PALETTE.bonusRing, () => {
       const start = -Math.PI / 2;
       ctx.beginPath();
@@ -391,14 +432,18 @@ export const createSerpienteEngine: CreateEngine = (canvas, callbacks) => {
     ctx.fillStyle = PALETTE.background;
     ctx.fillRect(0, 0, W, H);
 
+    const t = slide();
+    const head = between(snake.cells[1], snake.head, t);
+
     drawBorder();
-    if (fruit) {
-      const { cell, kind } = fruit;
-      drawAt(cell, PALETTE.fruits[kind], () => FRUIT_SHAPES[kind](ctx));
+    if (fruit) drawFood(fruit);
+    if (bonus) {
+      drawFood(bonus);
+      drawBonusRing(bonus);
     }
-    if (bonus) drawBonus(bonus);
-    drawBody();
-    drawHead();
+    if (eaten && t < 0.5) drawFood(eaten); // until the head covers it
+    drawBody(head, t);
+    drawHead(head);
     if (!snake.started) drawStartLabel();
   }
 

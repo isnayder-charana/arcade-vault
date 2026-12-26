@@ -79,9 +79,9 @@ No hay assets que cargar ni archivo de niveles: el motor empieza al montarse.
 | `CELL`             | `40` px                    | —                                                 |
 | `START_LENGTH`     | `3` casillas               | Propuesta                                         |
 | `START_HEAD`       | columna `9`, fila `7`      | Propuesta. Índices desde 0, cuerpo a la izquierda |
-| `BASE_SPEED`       | `8` casillas/s             | Nivel 1                                           |
+| `BASE_SPEED`       | `6` casillas/s             | Nivel 1                                           |
 | `SPEED_STEP`       | `0.5` casillas/s por nivel | —                                                 |
-| `MAX_SPEED`        | `16` casillas/s            | Se alcanza en el nivel 17, tras 80 frutas         |
+| `MAX_SPEED`        | `16` casillas/s            | Se alcanza en el nivel 21, tras 100 frutas        |
 | `FRUITS_PER_LEVEL` | `5`                        | Solo cuentan las frutas normales                  |
 | `FRUIT_POINTS`     | `10` × nivel               | —                                                 |
 | `BONUS_POINTS`     | `50` × nivel               | Nivel del momento en que aparece                  |
@@ -115,7 +115,8 @@ Los tipos de fruta, el dibujo y el reparto de colores son una propuesta: se revi
 - **Atajos del navegador:** el motor ignora `W`, `A`, `S` y `D` si `Ctrl`, `Alt` o `Meta` están pulsadas.
 - **Arranque:** la serpiente está quieta y mira a la derecha. Arranca con la primera dirección válida. `←` y `A` no la arrancan, porque son la media vuelta.
 - **Aviso de arranque:** hasta ese momento, el canvas muestra `PULSA UNA DIRECCIÓN`. Es información de juego, no HUD. El texto es una propuesta: se revisa al aprobar el spec.
-- **Avance:** la serpiente se mueve de casilla en casilla, sin interpolación. Un acumulador de tiempo marca cada paso, y la velocidad es `min(16, 8 + 0.5 × (nivel − 1))`.
+- **Avance:** las reglas funcionan de casilla en casilla. Un acumulador de tiempo marca cada paso, y la velocidad es `min(16, 6 + 0.5 × (nivel − 1))`. El primer paso ocurre al arrancar, sin espera.
+- **Dibujo del avance:** la cabeza y la cola se deslizan entre la casilla anterior y la actual durante cada paso. Es solo visual: la cabeza llega al centro de su casilla justo cuando toca el paso siguiente. La fruta comida se sigue dibujando hasta que la cabeza la cubre.
 - **Giros:** se guardan hasta 2 giros en cola y cada paso consume uno. Un giro se descarta si repite o invierte la última dirección en cola. Con la cola vacía, se compara con la dirección actual. Así, dos teclas rápidas no producen una media vuelta.
 - **Choque:** la partida termina si la casilla siguiente está fuera del tablero u ocupada por el cuerpo. La cabeza no llega a entrar en esa casilla.
 - **Casilla de la cola:** entrar en la casilla que la cola deja libre en ese mismo paso no es un choque.
@@ -177,7 +178,8 @@ Los pasos 4 y 5 van en el mismo despliegue. Entre ambos, SERPIENTE tendría `pla
 - [ ] Al comer la quinta fruta normal, el HUD pasa al nivel `02` y aparece la fruta bonus.
 - [ ] La primera fruta bonus suma 100 puntos, no alarga la serpiente y no cambia el nivel.
 - [ ] La fruta bonus desaparece a los 5 segundos si no se come, y su anillo se vacía durante ese tiempo.
-- [ ] La velocidad es de 8 casillas por segundo en el nivel 1 y no pasa de 16 (revisión de código).
+- [ ] La velocidad es de 6 casillas por segundo en el nivel 1 y no pasa de 16 (revisión de código).
+- [ ] La serpiente se desliza entre casillas, sin saltos, también en los giros.
 - [ ] Chocar con cualquiera de los cuatro bordes termina la partida.
 - [ ] Chocar con el propio cuerpo termina la partida.
 - [ ] Entrar en la casilla que la cola deja libre no termina la partida (revisión de código).
@@ -225,7 +227,7 @@ Los pasos 4 y 5 van en el mismo despliegue. Entre ambos, SERPIENTE tendría `pla
 - **Sí:** el borde mata. **No:** salir por el lado opuesto: alarga las partidas y quita tensión.
 - **Sí:** un solo choque termina la partida. **No:** 3 vidas: la regla clásica es más clara y el HUD ya admite juegos sin vidas.
 - **Sí:** tablero de 20×15. **No:** 32×24: las frutas se verían pequeñas.
-- **Sí:** nivel cada 5 frutas y +0,5 casillas/s por nivel. **No:** velocidad constante, porque el principio resulta lento. **No:** +1 por nivel, porque el tope llegaría en 40 frutas.
+- **Sí:** nivel cada 5 frutas y +0,5 casillas/s por nivel. **No:** velocidad constante, porque el principio resulta lento. **No:** +1 por nivel, porque el tope llegaría en 50 frutas.
 - **No:** niveles con obstáculos: exigen diseñar mapas y pueden ir en otro spec.
 - **Sí:** `10 × nivel` por fruta y bonus de `50 × nivel`. **No:** un valor distinto por tipo de fruta: el tipo es solo decorativo.
 - **Sí:** el bonus no hace crecer a la serpiente. **No:** que crezca 1 casilla: es un premio sin coste.
@@ -233,7 +235,8 @@ Los pasos 4 y 5 van en el mismo despliegue. Entre ambos, SERPIENTE tendría `pla
 - **Sí:** esperar la primera tecla. **No:** arrancar al instante: no da tiempo a prepararse.
 - **Sí:** flechas y `WASD`. **No:** solo flechas: `WASD` es habitual en juegos de cuatro direcciones.
 - **Sí:** cola de 2 giros. **No:** guardar solo la última tecla: los giros rápidos en U se perderían.
-- **Sí:** avance por casillas sin interpolación. **No:** movimiento suavizado: complica el dibujo de las esquinas y la posición visible dejaría de coincidir con la real.
+- **Sí:** reglas por casillas con dibujo suavizado. **No:** saltos de casilla en casilla, la decisión inicial: al probar el juego faltaba fluidez. La posición visible va como máximo una casilla por detrás de la real.
+- **Sí:** 6 casillas/s al inicio. **No:** 8, el valor inicial: al probar el juego resultaba rápido.
 - **Sí:** llenar el tablero termina la partida en el modal de la plataforma. **No:** reiniciar la serpiente ni crear una pantalla de victoria.
 - **Sí:** `max_score = 200000`, justo por encima del máximo teórico de 181.150. **No:** 1.000.000: aceptaría puntuaciones imposibles.
 - **No:** sonido: la plataforma no ofrece un botón de silencio.
