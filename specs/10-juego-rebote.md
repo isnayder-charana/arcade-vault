@@ -1,6 +1,6 @@
 # SPEC 10 — Juego REBOTE
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 05, SPEC 06, SPEC 07, SPEC 08
 > **Fecha:** 2026-12-26
 > **Objetivo:** Añadir REBOTE como juego jugable del catálogo en `/games/rebote/play`, portando `references/started-games/04-arkanoid/`, con sus puntuaciones en el leaderboard real.
@@ -176,56 +176,56 @@ Los pasos 4 y 5 van en el mismo despliegue. Entre ambos, REBOTE tendría `playab
 
 **Plataforma y catálogo**
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores y genera `/games/rebote` y `/games/rebote/play`.
-- [ ] La migración `add_game_rebote` está versionada en `supabase/migrations/` y registrada en el remoto.
-- [ ] Ninguna migración anterior tiene cambios (`git status`).
-- [ ] `games` tiene la fila `rebote` con `playable = true` y `max_score = 1000000`.
-- [ ] `/games` muestra REBOTE en la posición 3 con la portada `cover-rebote`, y el filtro ARCADE la muestra.
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores y genera `/games/rebote` y `/games/rebote/play`.
+- [x] La migración `add_game_rebote` está versionada en `supabase/migrations/` y registrada en el remoto.
+- [x] Ninguna migración anterior tiene cambios (`git status`).
+- [x] `games` tiene la fila `rebote` con `playable = true` y `max_score = 1000000`.
+- [x] `/games` muestra REBOTE en la posición 3 con la portada `cover-rebote`, y el filtro ARCADE la muestra.
 
 **Mecánica**
 
-- [ ] Mantener `←` o `→` mueve la pala, que no sale del canvas.
-- [ ] Al empezar, la pelota está pegada a la pala, se mueve con ella y se ve `ESPACIO PARA SACAR`.
-- [ ] `Espacio` lanza la pelota y el aviso desaparece. Con la pelota en vuelo, `Espacio` no cambia nada.
-- [ ] La pelota rebota en los laterales y en el techo.
-- [ ] Golpear con el lado izquierdo de la pala envía la pelota a la izquierda, y con el derecho, a la derecha.
-- [ ] El ángulo de salida de la pala nunca supera 60° respecto a la vertical, y la velocidad total no cambia al rebotar (revisión de código).
-- [ ] Un bloque golpeado desaparece, muestra fragmentos de su color y deja de colisionar al instante.
-- [ ] Un bloque suma 10 puntos en el nivel 1 y 20 en el nivel 2.
-- [ ] Al romper el último bloque se carga el nivel siguiente, con la pelota pegada a la pala y las mismas vidas.
-- [ ] Los niveles 1 a 5 muestran parrilla, pirámide, ajedrez, filas con huecos y marco con cruz.
-- [ ] El nivel 6 usa el patrón 1, y el factor de velocidad no pasa de 2 (revisión de código).
-- [ ] La pelota no avanza más de 8 px entre comprobaciones de colisión (revisión de código).
-- [ ] Al caer la pelota se pierde una vida, los bloques rotos siguen rotos y la pelota vuelve a la pala.
+- [x] Mantener `←` o `→` mueve la pala, que no sale del canvas.
+- [x] Al empezar, la pelota está pegada a la pala, se mueve con ella y se ve `ESPACIO PARA SACAR`.
+- [x] `Espacio` lanza la pelota y el aviso desaparece. Con la pelota en vuelo, `Espacio` no cambia nada.
+- [x] La pelota rebota en los laterales y en el techo.
+- [x] Golpear con el lado izquierdo de la pala envía la pelota a la izquierda, y con el derecho, a la derecha.
+- [x] El ángulo de salida de la pala nunca supera 60° respecto a la vertical, y la velocidad total no cambia al rebotar (revisión de código).
+- [x] Un bloque golpeado desaparece, muestra fragmentos de su color y deja de colisionar al instante.
+- [x] Un bloque suma 10 puntos en el nivel 1 y 20 en el nivel 2.
+- [x] Al romper el último bloque se carga el nivel siguiente, con la pelota pegada a la pala y las mismas vidas.
+- [x] Los niveles 1 a 5 muestran parrilla, pirámide, ajedrez, filas con huecos y marco con cruz.
+- [x] El nivel 6 usa el patrón 1, y el factor de velocidad no pasa de 2 (revisión de código).
+- [x] La pelota no avanza más de 8 px entre comprobaciones de colisión (revisión de código).
+- [x] Al caer la pelota se pierde una vida, los bloques rotos siguen rotos y la pelota vuelve a la pala.
 
 **HUD y fin de partida**
 
-- [ ] Al empezar, el HUD muestra puntuación `0`, 3 vidas y nivel `01`.
-- [ ] El HUD muestra la puntuación, las vidas y el nivel reales de la partida.
-- [ ] El canvas no dibuja puntuación, vidas, nivel, panel de pausa ni texto de fin de partida.
-- [ ] Al perder la tercera vida se abre "FIN DEL JUEGO", con la misma puntuación que el HUD.
-- [ ] GUARDAR PUNTUACIÓN guarda la fila con `game_id = 'rebote'`, y aparece en el Salón de la Fama, los récords recientes y la ficha sin reiniciar el servidor.
-- [ ] Llamar a `saveScoreAction` con `gameId: "rebote"` y `score: 1000001` devuelve `PUNTUACIÓN NO VÁLIDA` y no inserta nada.
-- [ ] JUGAR DE NUEVO reinicia con el patrón 1 completo, puntuación `0`, 3 vidas y nivel `01`.
+- [x] Al empezar, el HUD muestra puntuación `0`, 3 vidas y nivel `01`.
+- [x] El HUD muestra la puntuación, las vidas y el nivel reales de la partida.
+- [x] El canvas no dibuja puntuación, vidas, nivel, panel de pausa ni texto de fin de partida.
+- [x] Al perder la tercera vida se abre "FIN DEL JUEGO", con la misma puntuación que el HUD.
+- [x] GUARDAR PUNTUACIÓN guarda la fila con `game_id = 'rebote'`, y aparece en el Salón de la Fama, los récords recientes y la ficha sin reiniciar el servidor.
+- [x] Llamar a `saveScoreAction` con `gameId: "rebote"` y `score: 1000001` devuelve `PUNTUACIÓN NO VÁLIDA` y no inserta nada.
+- [x] JUGAR DE NUEVO reinicia con el patrón 1 completo, puntuación `0`, 3 vidas y nivel `01`.
 
 **Pausa, teclado y ciclo de vida**
 
-- [ ] El botón PAUSA y las teclas `P` y `Escape` congelan y reanudan la partida.
-- [ ] Con la partida en pausa, las flechas no mueven la pala y `Espacio` no saca.
-- [ ] Pausar con una flecha pulsada, soltarla y reanudar no deja la pala moviéndose sola.
-- [ ] Cambiar de pestaña pausa la partida, y al volver sigue en pausa.
-- [ ] El botón FIN abre el modal con la puntuación actual.
-- [ ] Escribir las iniciales en el modal no afecta al juego.
-- [ ] Las flechas y `Espacio` no hacen scroll de la página durante la partida.
-- [ ] Tras pulsar SALIR, el loop se detiene y no quedan listeners del juego (DevTools).
-- [ ] El canvas se ve en 4:3 sin deformarse al cambiar el ancho de la ventana.
+- [x] El botón PAUSA y las teclas `P` y `Escape` congelan y reanudan la partida.
+- [x] Con la partida en pausa, las flechas no mueven la pala y `Espacio` no saca.
+- [x] Pausar con una flecha pulsada, soltarla y reanudar no deja la pala moviéndose sola.
+- [x] Cambiar de pestaña pausa la partida, y al volver sigue en pausa.
+- [x] El botón FIN abre el modal con la puntuación actual.
+- [x] Escribir las iniciales en el modal no afecta al juego.
+- [x] Las flechas y `Espacio` no hacen scroll de la página durante la partida.
+- [x] Tras pulsar SALIR, el loop se detiene y no quedan listeners del juego (DevTools).
+- [x] El canvas se ve en 4:3 sin deformarse al cambiar el ancho de la ventana.
 
 **Sin efectos en el resto**
 
-- [ ] ASTEROIDES y CAÍDA se juegan igual que antes.
-- [ ] `lib/engines/types.ts`, `lib/engines/asteroides/`, `lib/engines/caida/`, `components/game-player.tsx` y `components/game-canvas.tsx` no tienen cambios (`git status`).
-- [ ] `references/` no tiene cambios (`git status`).
+- [x] ASTEROIDES y CAÍDA se juegan igual que antes.
+- [x] `lib/engines/types.ts`, `lib/engines/asteroides/`, `lib/engines/caida/`, `components/game-player.tsx` y `components/game-canvas.tsx` no tienen cambios (`git status`).
+- [x] `references/` no tiene cambios (`git status`).
 
 ---
 
