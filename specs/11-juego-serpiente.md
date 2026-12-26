@@ -1,6 +1,6 @@
 # SPEC 11 — Juego SERPIENTE
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 05, SPEC 06, SPEC 07, SPEC 08
 > **Fecha:** 2026-12-26
 > **Objetivo:** Añadir SERPIENTE como juego jugable del catálogo en `/games/serpiente/play`, creado desde cero, con sus puntuaciones en el leaderboard real.
@@ -159,61 +159,61 @@ Los pasos 4 y 5 van en el mismo despliegue. Entre ambos, SERPIENTE tendría `pla
 
 **Plataforma y catálogo**
 
-- [ ] `pnpm lint` termina sin errores.
-- [ ] `pnpm build` termina sin errores y genera `/games/serpiente` y `/games/serpiente/play`.
-- [ ] La migración `add_game_serpiente` está versionada en `supabase/migrations/` y registrada en el remoto.
-- [ ] Ninguna migración anterior tiene cambios (`git status`).
-- [ ] `games` tiene la fila `serpiente` con `playable = true` y `max_score = 200000`.
-- [ ] `/games` muestra SERPIENTE en la posición 4 con la portada `cover-serpiente`, y el filtro ARCADE la muestra.
+- [x] `pnpm lint` termina sin errores.
+- [x] `pnpm build` termina sin errores y genera `/games/serpiente` y `/games/serpiente/play`.
+- [x] La migración `add_game_serpiente` está versionada en `supabase/migrations/` y registrada en el remoto.
+- [x] Ninguna migración anterior tiene cambios (`git status`).
+- [x] `games` tiene la fila `serpiente` con `playable = true` y `max_score = 200000`.
+- [x] `/games` muestra SERPIENTE en la posición 4 con la portada `cover-serpiente`, y el filtro ARCADE la muestra.
 
 **Mecánica**
 
-- [ ] Al empezar, la serpiente mide 3 casillas, está quieta y se ve `PULSA UNA DIRECCIÓN`.
-- [ ] `↑`, `↓`, `→`, `W`, `S` o `D` arrancan la partida y el aviso desaparece. `←` y `A` no la arrancan.
-- [ ] Las flechas y `WASD` giran la serpiente.
-- [ ] Pulsar la dirección contraria a la marcha no cambia nada.
-- [ ] Con la serpiente hacia la derecha, pulsar `↑` y `←` muy seguidas la hace subir una casilla y después ir a la izquierda, sin morir.
-- [ ] Comer una fruta normal alarga la serpiente 1 casilla y hace aparecer otra fruta en una casilla libre.
-- [ ] Una fruta normal suma 10 puntos en el nivel 1 y 20 en el nivel 2.
-- [ ] Al comer la quinta fruta normal, el HUD pasa al nivel `02` y aparece la fruta bonus.
-- [ ] La primera fruta bonus suma 100 puntos, no alarga la serpiente y no cambia el nivel.
-- [ ] La fruta bonus desaparece a los 5 segundos si no se come, y su anillo se vacía durante ese tiempo.
-- [ ] La velocidad es de 6 casillas por segundo en el nivel 1 y no pasa de 16 (revisión de código).
-- [ ] La serpiente se desliza entre casillas, sin saltos, también en los giros.
-- [ ] Chocar con cualquiera de los cuatro bordes termina la partida.
-- [ ] Chocar con el propio cuerpo termina la partida.
-- [ ] Entrar en la casilla que la cola deja libre no termina la partida (revisión de código).
-- [ ] Llenar las 300 casillas termina la partida sin errores (revisión de código).
-- [ ] En el tablero aparecen los 6 tipos de fruta, dibujados con formas vectoriales.
+- [x] Al empezar, la serpiente mide 3 casillas, está quieta y se ve `PULSA UNA DIRECCIÓN`.
+- [x] `↑`, `↓`, `→`, `W`, `S` o `D` arrancan la partida y el aviso desaparece. `←` y `A` no la arrancan.
+- [x] Las flechas y `WASD` giran la serpiente.
+- [x] Pulsar la dirección contraria a la marcha no cambia nada.
+- [x] Con la serpiente hacia la derecha, pulsar `↑` y `←` muy seguidas la hace subir una casilla y después ir a la izquierda, sin morir.
+- [x] Comer una fruta normal alarga la serpiente 1 casilla y hace aparecer otra fruta en una casilla libre.
+- [x] Una fruta normal suma 10 puntos en el nivel 1 y 20 en el nivel 2.
+- [x] Al comer la quinta fruta normal, el HUD pasa al nivel `02` y aparece la fruta bonus.
+- [x] La primera fruta bonus suma 100 puntos, no alarga la serpiente y no cambia el nivel.
+- [x] La fruta bonus desaparece a los 5 segundos si no se come, y su anillo se vacía durante ese tiempo.
+- [x] La velocidad es de 6 casillas por segundo en el nivel 1 y no pasa de 16 (revisión de código).
+- [x] La serpiente se desliza entre casillas, sin saltos, también en los giros.
+- [x] Chocar con cualquiera de los cuatro bordes termina la partida.
+- [x] Chocar con el propio cuerpo termina la partida.
+- [x] Entrar en la casilla que la cola deja libre no termina la partida (revisión de código).
+- [x] Llenar las 300 casillas termina la partida sin errores (revisión de código).
+- [x] En el tablero aparecen los 6 tipos de fruta, dibujados con formas vectoriales.
 
 **HUD y fin de partida**
 
-- [ ] Al empezar, el HUD muestra puntuación `0` y nivel `01`, sin la casilla "Vidas".
-- [ ] El HUD muestra la puntuación y el nivel reales de la partida.
-- [ ] El canvas no dibuja puntuación, nivel, panel de pausa ni texto de fin de partida.
-- [ ] Al chocar se abre "FIN DEL JUEGO", con la misma puntuación que el HUD.
-- [ ] GUARDAR PUNTUACIÓN guarda la fila con `game_id = 'serpiente'`, y aparece en el Salón de la Fama, los récords recientes y la ficha sin reiniciar el servidor.
-- [ ] Llamar a `saveScoreAction` con `gameId: "serpiente"` y `score: 200001` devuelve `PUNTUACIÓN NO VÁLIDA` y no inserta nada.
-- [ ] JUGAR DE NUEVO reinicia con la serpiente de 3 casillas quieta, puntuación `0` y nivel `01`.
+- [x] Al empezar, el HUD muestra puntuación `0` y nivel `01`, sin la casilla "Vidas".
+- [x] El HUD muestra la puntuación y el nivel reales de la partida.
+- [x] El canvas no dibuja puntuación, nivel, panel de pausa ni texto de fin de partida.
+- [x] Al chocar se abre "FIN DEL JUEGO", con la misma puntuación que el HUD.
+- [x] GUARDAR PUNTUACIÓN guarda la fila con `game_id = 'serpiente'`, y aparece en el Salón de la Fama, los récords recientes y la ficha sin reiniciar el servidor.
+- [x] Llamar a `saveScoreAction` con `gameId: "serpiente"` y `score: 200001` devuelve `PUNTUACIÓN NO VÁLIDA` y no inserta nada.
+- [x] JUGAR DE NUEVO reinicia con la serpiente de 3 casillas quieta, puntuación `0` y nivel `01`.
 
 **Pausa, teclado y ciclo de vida**
 
-- [ ] El botón PAUSA y las teclas `P` y `Escape` congelan y reanudan la partida.
-- [ ] La pausa congela también el tiempo de la fruta bonus.
-- [ ] Pulsar una dirección con la partida en pausa no gira la serpiente al reanudar.
-- [ ] Cambiar de pestaña pausa la partida, y al volver sigue en pausa.
-- [ ] El botón FIN abre el modal con la puntuación actual.
-- [ ] Escribir las iniciales en el modal, incluidas `W`, `A`, `S`, `D` y `P`, no afecta al juego.
-- [ ] Las flechas no hacen scroll de la página durante la partida.
-- [ ] Tras pulsar SALIR, el loop se detiene y no quedan listeners del juego (DevTools).
-- [ ] El canvas se ve en 4:3 sin deformarse al cambiar el ancho de la ventana.
+- [x] El botón PAUSA y las teclas `P` y `Escape` congelan y reanudan la partida.
+- [x] La pausa congela también el tiempo de la fruta bonus.
+- [x] Pulsar una dirección con la partida en pausa no gira la serpiente al reanudar.
+- [x] Cambiar de pestaña pausa la partida, y al volver sigue en pausa.
+- [x] El botón FIN abre el modal con la puntuación actual.
+- [x] Escribir las iniciales en el modal, incluidas `W`, `A`, `S`, `D` y `P`, no afecta al juego.
+- [x] Las flechas no hacen scroll de la página durante la partida.
+- [x] Tras pulsar SALIR, el loop se detiene y no quedan listeners del juego (DevTools).
+- [x] El canvas se ve en 4:3 sin deformarse al cambiar el ancho de la ventana.
 
 **Sin efectos en el resto**
 
-- [ ] ASTEROIDES, CAÍDA y REBOTE se juegan igual que antes.
-- [ ] `lib/engines/types.ts`, `lib/engines/asteroides/`, `lib/engines/caida/`, `lib/engines/rebote/`, `components/game-player.tsx` y `components/game-canvas.tsx` no tienen cambios (`git status`).
-- [ ] La implementación no modifica ningún archivo de `references/`.
-- [ ] El repositorio no contiene ninguna copia de `fruits.png` fuera de `references/`.
+- [x] ASTEROIDES, CAÍDA y REBOTE se juegan igual que antes.
+- [x] `lib/engines/types.ts`, `lib/engines/asteroides/`, `lib/engines/caida/`, `lib/engines/rebote/`, `components/game-player.tsx` y `components/game-canvas.tsx` no tienen cambios (`git status`).
+- [x] La implementación no modifica ningún archivo de `references/`.
+- [x] El repositorio no contiene ninguna copia de `fruits.png` fuera de `references/`.
 
 ---
 
